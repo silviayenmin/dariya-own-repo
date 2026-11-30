@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { Check } from 'lucide-react'
+import { SectionHeader } from '@/components/common/SectionHeader'
 
 export interface ComparisonItem {
   text: string
@@ -59,50 +60,37 @@ export const ComparisonSection: React.FC<ComparisonSectionProps> = ({
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[71px]">
         
         {/* =========================================================================
-           1. SECTION HEADER: Centered Eyebrow Pill Badge & Headline
+           1. REUSABLE COMMON SECTION HEADER (Eyebrow Badge & 2-Line Headline)
            ========================================================================= */}
-        <div className="flex flex-col items-center text-center mb-10 sm:mb-14 lg:mb-16">
-          {/* Eyebrow Pill Badge */}
-          {badgeText && (
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EBF7F5] border border-[#02B28B]/10 mb-4 sm:mb-6">
-              <span className="text-[#02B28B] text-[13px] sm:text-[14px] font-medium tracking-tight">
-                {badgeText}
-              </span>
-            </div>
-          )}
-
-          {/* Section Headline: Exactly matching Figma (2 explicit lines with Poppins font) */}
-          <h2
-            className="text-[#18181B] m-0 text-center"
-            style={{
-              fontFamily: "var(--font-poppins), 'Poppins', sans-serif",
-              fontSize: 'clamp(28px, 4.2vw, 48px)',
-              lineHeight: '125%',
-              letterSpacing: '-0.02em',
-            }}
-          >
-            <span className="block font-medium text-[#18181B]">
-              {headlineMain}
-            </span>
-            <span className="block font-medium text-[#18181B]">
-              <span className="text-[#02B28B] font-light mr-2 sm:mr-2.5">
-                {headlineHighlight}
-              </span>
-              {headlineEnd}
-            </span>
-          </h2>
-        </div>
+        <SectionHeader
+          badge={badgeText}
+          line1={headlineMain}
+          highlight={headlineHighlight}
+          line2End={headlineEnd}
+          dataAos="fade-up"
+          dataAosDuration={800}
+        />
 
         {/* =========================================================================
            2. DUAL-CARD COMPARISON CONTAINER (Figma Outer Soft Card & Mint Card)
            ========================================================================= */}
-        <div className="w-full bg-[#F8F9FA] rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-12">
+        <div
+          data-aos="fade-up"
+          data-aos-duration="850"
+          data-aos-delay="150"
+          className="w-full bg-[#F8F9FA] rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-12"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
             
             {/* ---------------------------------------------------------------------
                LEFT CARD: THE OLD WAY (What your accountant gives you)
                --------------------------------------------------------------------- */}
-            <div className="flex flex-col justify-start p-2 sm:p-4 lg:p-6">
+            <div
+              data-aos="fade-up"
+              data-aos-duration="750"
+              data-aos-delay="250"
+              className="flex flex-col justify-start p-2 sm:p-4 lg:p-6"
+            >
               {/* Category Subtitle */}
               <span className="text-[11px] sm:text-[12px] font-semibold tracking-[0.12em] text-[#4A4A4A] uppercase mb-3">
                 {oldWaySubtitle}
@@ -140,7 +128,12 @@ export const ComparisonSection: React.FC<ComparisonSectionProps> = ({
                RIGHT CARD: THE DARYAOS WAY (What DaryaOS gives you)
                Figma Pastel Mint Green Container with Vibrant Teal Highlights
                --------------------------------------------------------------------- */}
-            <div className="bg-[#DFF3EB] rounded-[20px] sm:rounded-[24px] p-6 sm:p-8 lg:p-10 flex flex-col justify-start">
+            <div
+              data-aos="fade-up"
+              data-aos-duration="750"
+              data-aos-delay="350"
+              className="bg-[#DFF3EB] rounded-[20px] sm:rounded-[24px] p-6 sm:p-8 lg:p-10 flex flex-col justify-start"
+            >
               {/* Category Subtitle */}
               <span className="text-[11px] sm:text-[12px] font-semibold tracking-[0.12em] text-[#4A4A4A] uppercase mb-3">
                 {newWaySubtitle}

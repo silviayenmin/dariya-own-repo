@@ -190,7 +190,11 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
       {/* Outer Centered Frame matching Figma 1440px with 71px padding */}
       <div className="max-w-[1440px] mx-auto px-6 lg:px-[71px]">
         {/* Main Cream Card (Figma Subtract: #FEF9F0, rounded-30px/37px, shadow) */}
-        <div className="relative bg-[#FEF9F0] rounded-[24px] sm:rounded-[30px] lg:rounded-[37px] shadow-[0px_0px_15.2px_rgba(0,0,0,0.10)] overflow-hidden flex flex-col lg:h-[698px]">
+        <div
+          data-aos="fade-up"
+          data-aos-duration="850"
+          className="relative bg-[#FEF9F0] rounded-[24px] sm:rounded-[30px] lg:rounded-[37px] shadow-[0px_0px_15.2px_rgba(0,0,0,0.10)] overflow-hidden flex flex-col lg:h-[698px]"
+        >
           
           {/* Desktop-Only Top-Right Subtracted Notch (Figma Rectangle 108: 87px x 275px cutout) */}
           <div
@@ -246,7 +250,12 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
           </div>
 
           {/* Upper Section: Headline (Left) & Newsletter Form (Right) - Figma Frame 460 */}
-          <div className="pt-8 sm:pt-[44px] lg:pt-[52px] px-6 sm:px-10 lg:pl-[84px] lg:pr-[120px] flex flex-col lg:flex-row lg:items-start justify-between gap-6 lg:gap-[100px] relative z-10">
+          <div
+            data-aos="fade-up"
+            data-aos-duration="800"
+            data-aos-delay="100"
+            className="pt-8 sm:pt-[44px] lg:pt-[52px] px-6 sm:px-10 lg:pl-[84px] lg:pr-[120px] flex flex-col lg:flex-row lg:items-start justify-between gap-6 lg:gap-[100px] relative z-10"
+          >
             {/* Left Frame 183: Headline & Subheadline */}
             <div className="w-full lg:w-[476px] flex flex-col gap-[14px]">
               <h2 className="text-[#124B41] font-normal text-[20px] sm:text-[24px] leading-[150%] sm:leading-[168%] font-sans">
@@ -349,7 +358,12 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
           </div>
 
           {/* Middle Section: Navigation Columns on Left + Contact on Right - Figma Frame 192 & Frame 193 */}
-          <div className="pt-6 sm:pt-8 lg:pt-[44px] pb-6 px-6 sm:px-10 lg:pl-[84px] lg:pr-[120px] flex flex-col lg:flex-row justify-between gap-8 relative z-10">
+          <div
+            data-aos="fade-up"
+            data-aos-duration="800"
+            data-aos-delay="200"
+            className="pt-6 sm:pt-8 lg:pt-[44px] pb-6 px-6 sm:px-10 lg:pl-[84px] lg:pr-[120px] flex flex-col lg:flex-row justify-between gap-8 relative z-10"
+          >
             {/* Left Frame 192: Navigation Columns (Product, Solutions, Resources) */}
             <div className="flex flex-col sm:flex-row gap-8 sm:gap-10 lg:gap-[65px]">
               {menuColumns.map((col: FooterColumn, cIdx: number) => (
@@ -411,7 +425,12 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
         </div>
 
         {/* Very Bottom Sub-Footer Bar: Copyright & Legal Policies */}
-        <div className="pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-[14px] leading-[21px] text-[#4A4A4A] font-sans">
+        <div
+          data-aos="fade-up"
+          data-aos-duration="600"
+          data-aos-delay="150"
+          className="pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-[14px] leading-[21px] text-[#4A4A4A] font-sans"
+        >
           <p>{copyright}</p>
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
             <Link

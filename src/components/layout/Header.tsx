@@ -71,7 +71,11 @@ export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
   return (
     <header className="w-full bg-white transition-all">
       {/* Full-width header: pt-40px matching Figma, pb-0 so combined gap to hero is exactly 57px */}
-      <div className="w-full px-6 lg:px-[71px] pt-6 lg:pt-[40px] pb-0 flex items-center justify-between">
+      <div
+        data-aos="fade-down"
+        data-aos-duration="700"
+        className="w-full px-6 lg:px-[71px] pt-6 lg:pt-[40px] pb-0 flex items-center justify-between"
+      >
         {/* 1. Brand Logo (width: 141px, height: 27.12px) */}
         <div className="flex items-center shrink-0">
           <DaryaLogo logoMedia={resolvedLogo} />
