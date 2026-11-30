@@ -69,7 +69,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             fontFamily: "'Ubuntu', var(--font-ubuntu), sans-serif",
             fontWeight: 400,
             fontStyle: 'normal',
-            fontSize: '63px',
+            fontSize: 'clamp(28px, 5vw, 63px)',
             lineHeight: '110%',
             letterSpacing: '-4%',
           }}
@@ -99,7 +99,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             >
               {line.hasPrefixLine && (
                 <span
-                  className="inline-block w-20 h-[1.5px] bg-[#D4D4D8] mr-3 shrink-0 self-center"
+                  className="inline-block w-8 sm:w-14 lg:w-20 h-[1.5px] bg-[#D4D4D8] mr-2 sm:mr-3 shrink-0 self-center"
                   aria-hidden="true"
                 />
               )}

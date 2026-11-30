@@ -63,7 +63,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   userSubtext = 'Trusted to use by millions users over 140 countries',
   avatarImage,
   marqueeText = 'MANAGEMENT • ORGANIZE •',
-  bannerHeading = 'Collaborating with industry leaders to transform financial services.',
+  bannerHeading = 'Collaborating with industry leaders to\ntransform financial services.',
   bannerBgImage,
   partnerLogos,
 }) => {
@@ -83,6 +83,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     'Darya Restaurant Management POS & Orders System'
   const resolvedAvatarImg = resolveMediaUrl(avatarImage, '/images/hero-avatars-cluster.png')
   const resolvedBannerBg = resolveMediaUrl(bannerBgImage, '/images/hero-teal-silk-bg.jpg')
+
+  // Ensure banner heading splits into exact two lines matching Figma
+  const formattedBannerHeading = useMemo(() => {
+    if (!bannerHeading || typeof bannerHeading !== 'string') return ''
+    if (bannerHeading.includes('Collaborating with industry leaders to transform financial services.')) {
+      return bannerHeading.replace(
+        'Collaborating with industry leaders to transform financial services.',
+        'Collaborating with industry leaders to\ntransform financial services.',
+      )
+    }
+    return bannerHeading
+  }, [bannerHeading])
 
   // Parse marquee words from marqueeText prop
   const marqueeKeywords = useMemo(() => {
@@ -107,10 +119,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               alt={item?.name || 'Partner Logo'}
               width={100}
               height={28}
-              className="h-6 w-auto object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
+              className="h-5 sm:h-6 w-auto object-contain brightness-0 invert"
             />
           ) : (
-            <span className="text-white font-bold text-sm tracking-widest uppercase opacity-85 hover:opacity-100 transition-opacity">
+            <span className="text-white font-bold text-sm tracking-widest uppercase">
               {item?.name}
             </span>
           ),
@@ -124,14 +136,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   }, [partnerLogos])
 
   return (
-    <section className="w-full bg-white font-sans overflow-hidden pt-[57px] pb-8 sm:pb-12">
+    <section className="w-full bg-white font-sans overflow-hidden pt-8 sm:pt-10 lg:pt-[57px] pb-8 sm:pb-12">
       {/* =========================================================================
          1. HERO UPPER SECTION: Headline (Left) - Tablet 3D (Center) - Social (Right)
          Left and Right columns stay cleanly on the white canvas.
          Only the Center Tablet hangs down and overlaps into the teal banner!
          Exact Figma Frame: 1440px max-width, strictly centered with 71px padding
          ========================================================================= */}
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-[71px] relative z-20">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[71px] relative z-20">
         {/* Figma Decorative Background: Exact Grid Pattern Asset from Figma */}
         <div className="absolute left-[180px] sm:left-[220px] lg:left-[260px] top-[140px] sm:top-[160px] w-[267px] h-[194px] pointer-events-none -z-10 hidden sm:block">
           <Image
@@ -149,16 +161,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </svg>
         </div>
 
-        {/* 3-Column Layout: Left (Heading), Center (Tablet Mockup), Right (Copy & Social Proof) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-2 items-start">
+        {/* Responsive Layout:
+            - Mobile (<768px): Stacked: 1. Heading & CTA -> 2. Description & Avatars -> 3. Tablet Mockup (overlapping into Teal Banner)
+            - Tablet (768px-1023px): 2 columns: Top-Left Heading & CTA, Top-Right Description & Avatars, Bottom-Center Tablet Mockup (overlapping)
+            - Desktop (1024px+): Exact 12-column Figma layout (Left: Heading/CTA, Center: Tablet, Right: Description/Avatars)
+        */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-x-8 md:gap-y-10 lg:gap-2 items-start">
           
           {/* Left Column: Heading via Reusable Common SectionHeading Component & Pill CTA */}
-          <div className="lg:col-span-4 flex flex-col items-start lg:pr-2 pb-6 lg:pb-[70px] relative z-20">
+          <div className="col-span-1 md:col-span-1 lg:col-span-4 order-1 lg:order-1 flex flex-col items-start lg:pr-2 pb-2 md:pb-0 lg:pb-[70px] relative z-20">
             <SectionHeading
               titleAs="h1"
               align="left"
               className="!gap-0"
-              actionsStyle={{ marginTop: '38px' }}
+              actionsStyle={{ marginTop: 'clamp(20px, 3.5vw, 38px)' }}
               lines={[
                 { text: headlineTeal, color: '#02B28B' },
                 { text: headlineDark, color: '#18181B' },
@@ -180,14 +196,75 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
           </div>
 
-          {/* Center Column: 3D POS Tablet Mockup */}
-          <div className="lg:col-span-5 flex items-start justify-center relative z-10 pt-0 mt-0">
-            {/* Ambient background glow behind tablet */}
-            <div className="absolute w-[360px] h-[360px] bg-[#2DD4BF]/15 rounded-full blur-3xl pointer-events-none -z-10" />
+          {/* Right Column: Narrative Copy & Social Proof (Placed alongside heading on tablet, under heading on mobile) */}
+          <div className="col-span-1 md:col-span-1 lg:col-span-3 order-2 lg:order-3 flex flex-col items-start relative z-20 pt-0 md:pt-1 lg:pt-[54px] pl-0 lg:pl-6 pb-2 md:pb-0 lg:pb-12">
+            <p
+              className="text-[#4A4A4A] m-0 max-w-full sm:max-w-[340px] lg:max-w-[290px]"
+              style={{
+                fontFamily: "'Roboto', var(--font-roboto), sans-serif",
+                fontWeight: 400,
+                fontStyle: 'normal',
+                fontSize: '14px',
+                lineHeight: '150%',
+                letterSpacing: '0%',
+              }}
+            >
+              {description}
+            </p>
 
-            <div className="relative w-[320px] sm:w-[420px] lg:w-[490px] xl:w-[530px] h-[280px] sm:h-[370px] lg:h-[430px] xl:h-[465px] lg:-mb-[52px] xl:-mb-[56px] transition-transform duration-300 hover:scale-[1.01] drop-shadow-xl">
+            {/* Social Proof (Avatar Stack + 2.3M+ Stat) */}
+            <div className="flex flex-col items-start mt-4 sm:mt-6 lg:mt-[44px] ml-0 lg:ml-[14px]">
+              {/* Top Row: Overlapping Avatars + 2.3M+ Counter */}
+              <div className="flex items-center gap-2.5">
+                <div className="relative w-[72px] h-[32px] shrink-0">
+                  <Image
+                    src={resolvedAvatarImg}
+                    alt="Trusted users"
+                    fill
+                    className="object-contain object-left"
+                  />
+                </div>
+                <span
+                  className="text-[#1E1E1E]"
+                  style={{
+                    fontFamily: "'Roboto', var(--font-roboto), sans-serif",
+                    fontWeight: 500,
+                    fontStyle: 'normal',
+                    fontSize: '24px',
+                    lineHeight: '100%',
+                    letterSpacing: '-0.02em',
+                  }}
+                >
+                  {userCount}
+                </span>
+              </div>
+
+              {/* Bottom Row: Subtext directly underneath */}
+              <p
+                className="text-[#64748B] mt-2 text-left m-0 whitespace-pre-line"
+                style={{
+                  fontFamily: "'Roboto', var(--font-roboto), sans-serif",
+                  fontWeight: 400,
+                  fontStyle: 'normal',
+                  fontSize: '12px',
+                  lineHeight: '130%',
+                  letterSpacing: '0%',
+                  marginLeft: '4px',
+                }}
+              >
+                {userSubtext}
+              </p>
+            </div>
+          </div>
+
+          {/* Center Column: 3D POS Tablet Mockup (Centered below heading+copy on tablet/mobile, centered between them on desktop) */}
+          <div className="col-span-1 md:col-span-2 lg:col-span-5 order-3 lg:order-2 flex items-start justify-center relative z-20 pt-2 md:pt-4 lg:pt-0 mt-0">
+            {/* Ambient background glow behind tablet */}
+            <div className="absolute w-[260px] sm:w-[320px] lg:w-[360px] h-[260px] sm:h-[320px] lg:h-[360px] bg-[#2DD4BF]/15 rounded-full blur-3xl pointer-events-none -z-10" />
+
+            <div className="relative w-[280px] min-[380px]:w-[320px] sm:w-[420px] lg:w-[490px] xl:w-[530px] h-[240px] min-[380px]:h-[280px] sm:h-[370px] lg:h-[430px] xl:h-[465px] -mb-6 sm:-mb-10 lg:-mb-[52px] xl:-mb-[56px] transition-transform duration-300 hover:scale-[1.01] drop-shadow-xl">
               {/* Figma Teal Crosshair Asset */}
-              <div className="absolute top-[28px] sm:top-[34px] -right-[12px] sm:-right-[16px] lg:-right-[20px] w-[30px] sm:w-[34px] h-[30px] sm:h-[34px] pointer-events-none select-none z-30">
+              <div className="absolute top-[22px] sm:top-[28px] lg:top-[34px] -right-[8px] sm:-right-[12px] lg:-right-[20px] w-[24px] sm:w-[30px] lg:w-[34px] h-[24px] sm:h-[30px] lg:h-[34px] pointer-events-none select-none z-30">
                 <Image
                   src="/images/hero-crosshair.png"
                   alt=""
@@ -208,80 +285,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Narrative Copy & Social Proof */}
-          <div
-            className="lg:col-span-3 flex flex-col items-start relative z-20 pt-0 lg:pt-[54px]"
-            style={{
-              paddingLeft: '24px',
-              paddingBottom: '48px',
-            }}
-          >
-            <p
-              className="text-[#4A4A4A] m-0"
-              style={{
-                fontFamily: "'Roboto', var(--font-roboto), sans-serif",
-                fontWeight: 400,
-                fontStyle: 'normal',
-                fontSize: '14px',
-                lineHeight: '150%',
-                letterSpacing: '0%',
-                maxWidth: '290px',
-              }}
-            >
-              {description}
-            </p>
-
-              {/* Social Proof (Avatar Stack + 2.3M+ Stat) */}
-              <div
-                className="flex flex-col items-start"
-                style={{
-                  marginTop: '44px',
-                  marginLeft: '14px',
-                }}
-              >
-                {/* Top Row: Overlapping Avatars + 2.3M+ Counter */}
-                <div className="flex items-center gap-2.5">
-                  <div className="relative w-[72px] h-[32px] shrink-0">
-                    <Image
-                      src={resolvedAvatarImg}
-                      alt="Trusted users"
-                      fill
-                      className="object-contain object-left"
-                    />
-                  </div>
-                  <span
-                    className="text-[#1E1E1E]"
-                    style={{
-                      fontFamily: "'Roboto', var(--font-roboto), sans-serif",
-                      fontWeight: 500,
-                      fontStyle: 'normal',
-                      fontSize: '24px',
-                      lineHeight: '100%',
-                      letterSpacing: '-0.02em',
-                    }}
-                  >
-                    {userCount}
-                  </span>
-                </div>
-
-                {/* Bottom Row: Subtext directly underneath */}
-                <p
-                  className="text-[#64748B] mt-2 text-left m-0 whitespace-pre-line"
-                  style={{
-                    fontFamily: "'Roboto', var(--font-roboto), sans-serif",
-                    fontWeight: 400,
-                    fontStyle: 'normal',
-                    fontSize: '12px',
-                    lineHeight: '130%',
-                    letterSpacing: '0%',
-                    marginLeft: '4px',
-                  }}
-                >
-                  {userSubtext}
-                </p>
-              </div>
-          </div>
-
         </div>
       </div>
 
@@ -291,8 +294,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
          Center tablet stand overlaps right over the top edge and marquee.
          Exact Figma Frame: 1440px max-width, strictly centered with 71px padding
          ========================================================================= */}
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-[71px] relative z-10">
-        <div className="relative rounded-[32px] sm:rounded-[40px] lg:rounded-[48px] overflow-hidden shadow-2xl pt-2 sm:pt-3 pb-6 sm:pb-8 bg-[#09483E]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[71px] relative z-10">
+        <div className="relative rounded-[24px] sm:rounded-[36px] lg:rounded-[48px] overflow-hidden shadow-2xl pt-2 sm:pt-3 pb-6 sm:pb-8 bg-[#09483E]">
           
           {/* Authentic Silk Wavy Teal Texture from Figma */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -318,14 +321,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     style={{
                       fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif',
                       fontWeight: 700,
-                      fontSize: word === '•' ? 'clamp(32px, 5vw, 64px)' : 'clamp(54px, 8.8vw, 135.07px)',
+                      fontSize: word === '•' ? 'clamp(24px, 4vw, 64px)' : 'clamp(42px, 7.5vw, 135.07px)',
                       lineHeight: '110%',
                       letterSpacing: word === '•' ? '0em' : '-0.04em',
                       textTransform: 'uppercase',
                     }}
                     className={`shrink-0 ${
                       word === '•'
-                        ? 'text-[#2DD4BF]/40 mx-4 sm:mx-6'
+                        ? 'text-[#2DD4BF]/40 mx-3 sm:mx-6'
                         : 'text-white/[0.22]'
                     }`}
                   >
@@ -342,14 +345,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     style={{
                       fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif',
                       fontWeight: 700,
-                      fontSize: word === '•' ? 'clamp(32px, 5vw, 64px)' : 'clamp(54px, 8.8vw, 135.07px)',
+                      fontSize: word === '•' ? 'clamp(24px, 4vw, 64px)' : 'clamp(42px, 7.5vw, 135.07px)',
                       lineHeight: '110%',
                       letterSpacing: word === '•' ? '0em' : '-0.04em',
                       textTransform: 'uppercase',
                     }}
                     className={`shrink-0 ${
                       word === '•'
-                        ? 'text-[#2DD4BF]/40 mx-4 sm:mx-6'
+                        ? 'text-[#2DD4BF]/40 mx-3 sm:mx-6'
                         : 'text-white/[0.22]'
                     }`}
                   >
@@ -364,10 +367,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
              EXACT FIGMA GLOWING DIVIDER LINE (796x1 PNG)
              --------------------------------------------------------------------- */}
           <div
-            className="relative z-10 w-full px-6 sm:px-12 flex justify-center items-center"
+            className="relative z-10 w-full px-4 sm:px-8 lg:px-12 flex justify-center items-center"
             style={{
-              marginTop: '57.79px',
-              marginBottom: '71px',
+              marginTop: 'clamp(28px, 4vw, 57.79px)',
+              marginBottom: 'clamp(32px, 5vw, 71px)',
             }}
           >
             <div className="w-full max-w-[796px] h-[1px]">
@@ -386,52 +389,69 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
              CENTER MESSAGE: Collaborating with industry leaders to transform financial services.
              --------------------------------------------------------------------- */}
           <div
-            className="relative z-10 w-full px-6 sm:px-12 flex justify-center items-center"
-            style={{ marginBottom: '29px' }}
+            className="relative z-10 w-full px-4 sm:px-8 lg:px-12 flex justify-center items-center"
+            style={{ marginBottom: 'clamp(20px, 3vw, 29px)' }}
           >
             <p
-              className="text-white text-center m-0 whitespace-pre-line"
+              className="text-white text-center m-0 whitespace-pre-line px-2 max-w-[520px] mx-auto"
               style={{
                 fontFamily: "'Ubuntu', var(--font-ubuntu), sans-serif",
                 fontWeight: 400,
                 fontStyle: 'normal',
-                fontSize: '28px',
+                fontSize: 'clamp(18px, 2.5vw, 28px)',
                 lineHeight: '130%',
                 letterSpacing: '-0.04em',
                 textAlign: 'center',
               }}
             >
-              {bannerHeading}
+              {formattedBannerHeading}
             </p>
           </div>
 
           {/* ---------------------------------------------------------------------
-             SECOND MOVING ELEMENT: Infinite Partner Logos Marquee
+             INFINITE MOVING PARTNER LOGOS WITH DYNAMIC CENTER SPOTLIGHT HIGHLIGHT
+             As logos move continuously across the screen, whichever logos enter
+             the center zone are dynamically illuminated to 100% pure bright white
+             via a fixed viewport mask, while fading smoothly towards the edges!
              --------------------------------------------------------------------- */}
-          <div className="relative z-10 w-full overflow-hidden marquee-pause pt-0 pb-1">
-            <div className="animate-marquee-logos flex items-center whitespace-nowrap">
-              {/* Loop Set 1 */}
-              <div className="flex items-center gap-12 sm:gap-16 pr-12 sm:pr-16 shrink-0">
-                {renderedPartnerLogos.map((logo, idx) => (
-                  <div
-                    key={`logo-1-${idx}`}
-                    className="flex items-center justify-center shrink-0 hover:opacity-100 transition-opacity duration-200"
-                  >
-                    {logo.element}
-                  </div>
-                ))}
-              </div>
+          <div className="relative z-10 w-full pt-1 pb-1 overflow-hidden marquee-pause">
+            {/* Center ambient spotlight glow */}
+            <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[380px] sm:w-[460px] h-[36px] bg-white/[0.08] blur-xl pointer-events-none rounded-full" />
 
-              {/* Loop Set 2 (Duplicate for seamless 50% infinite translation) */}
-              <div className="flex items-center gap-12 sm:gap-16 pr-12 sm:pr-16 shrink-0">
-                {renderedPartnerLogos.map((logo, idx) => (
-                  <div
-                    key={`logo-2-${idx}`}
-                    className="flex items-center justify-center shrink-0 hover:opacity-100 transition-opacity duration-200"
-                  >
-                    {logo.element}
-                  </div>
-                ))}
+            {/* Moving Marquee with Fixed Viewport Spotlight Mask */}
+            <div
+              className="w-full overflow-hidden"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 12%, rgba(0,0,0,0.65) 26%, rgba(0,0,0,1) 38%, rgba(0,0,0,1) 62%, rgba(0,0,0,0.65) 74%, rgba(0,0,0,0.35) 88%, rgba(0,0,0,0.15) 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 12%, rgba(0,0,0,0.65) 26%, rgba(0,0,0,1) 38%, rgba(0,0,0,1) 62%, rgba(0,0,0,0.65) 74%, rgba(0,0,0,0.35) 88%, rgba(0,0,0,0.15) 100%)',
+              }}
+            >
+              <div className="animate-marquee-logos flex items-center whitespace-nowrap">
+                {/* Loop 1 */}
+                <div className="flex items-center gap-10 sm:gap-14 lg:gap-16 pr-10 sm:pr-14 lg:pr-16 shrink-0">
+                  {renderedPartnerLogos.map((logo, idx) => (
+                    <div
+                      key={`logo-1-${idx}`}
+                      className="flex items-center justify-center shrink-0 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.35)] hover:scale-110 transition-transform duration-200 cursor-pointer"
+                    >
+                      {logo.element}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Loop 2 (Duplicate for seamless infinite 50% translation loop) */}
+                <div className="flex items-center gap-10 sm:gap-14 lg:gap-16 pr-10 sm:pr-14 lg:pr-16 shrink-0">
+                  {renderedPartnerLogos.map((logo, idx) => (
+                    <div
+                      key={`logo-2-${idx}`}
+                      className="flex items-center justify-center shrink-0 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.35)] hover:scale-110 transition-transform duration-200 cursor-pointer"
+                    >
+                      {logo.element}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

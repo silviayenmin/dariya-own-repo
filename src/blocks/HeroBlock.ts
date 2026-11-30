@@ -187,7 +187,7 @@ export const HeroBlock: Block = {
           name: 'bannerHeading',
           type: 'textarea',
           label: 'Banner Center Heading Statement',
-          defaultValue: 'Collaborating with industry leaders to transform financial services.',
+          defaultValue: 'Collaborating with industry leaders to\ntransform financial services.',
           admin: {
             rows: 2,
             placeholder: 'Collaborating with industry leaders to transform financial services.',

@@ -30,7 +30,7 @@ export async function seedHomePage() {
     userCount: '2.3M+',
     userSubtext: 'Trusted to use by millions users over 140 countries',
     marqueeText: 'MANAGEMENT • ORGANIZE •',
-    bannerHeading: 'Collaborating with industry leaders to transform financial services.',
+    bannerHeading: 'Collaborating with industry leaders to\ntransform financial services.',
   }
 
   if (existingHomePages.totalDocs > 0) {
