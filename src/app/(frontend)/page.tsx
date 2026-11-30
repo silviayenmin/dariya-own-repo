@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { HeroSection } from '@/components/sections/HeroSection'
+import { ComparisonSection } from '@/components/sections/ComparisonSection'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,10 +32,11 @@ export default async function HomePage() {
     return <RenderBlocks layout={homePageDoc.layout} />
   }
 
-  // Render the HeroSection as the primary design landing hero
+  // Render both Hero and Comparison sections as the fallback landing layout
   return (
     <main className="w-full min-h-screen bg-white">
       <HeroSection />
+      <ComparisonSection />
     </main>
   )
 }
