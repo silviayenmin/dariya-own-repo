@@ -1,0 +1,182 @@
+'use client'
+
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { DaryaLogo } from './DaryaLogo'
+
+export interface NavItem {
+  label: string
+  url: string
+  openInNewTab?: boolean
+}
+
+export interface HeaderProps {
+  headerData?: any
+  siteSettings?: any
+}
+
+const DEFAULT_NAV_ITEMS: NavItem[] = [
+  { label: 'Home', url: '/' },
+  { label: 'Features', url: '/#features' },
+  { label: 'Solutions', url: '/#solutions' },
+  { label: 'Pricing', url: '/#pricing' },
+  { label: 'Integrations', url: '/#integrations' },
+  { label: 'Resources', url: '/#resources' },
+  { label: 'About', url: '/#about' },
+]
+
+export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
+  const pathname = usePathname()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  // Resolve logo from Header Global or Site Settings Global (with local design asset fallback)
+  const resolvedLogo =
+    headerData?.logo ||
+    siteSettings?.branding?.primaryLogo ||
+    siteSettings?.branding?.siteLogo
+
+  // Resolve dynamic nav items from CMS Menu Group if configured, else fallback to design defaults
+  const cmsItems: NavItem[] =
+    headerData?.menuGroup?.menus?.[0]?.items?.map((item: any) => ({
+      label: item.label,
+      url:
+        item.linkType === 'page' && item.page?.slug
+          ? item.page.slug === 'home'
+            ? '/'
+            : `/${item.page.slug}`
+          : item.customUrl || '/',
+      openInNewTab: Boolean(item.openInNewTab),
+    })) || []
+
+  const navItems = cmsItems.length > 0 ? cmsItems : DEFAULT_NAV_ITEMS
+
+  // CTA Button: Pure Admin-driven, with robust code fallback if empty in admin
+  const ctaLabel = headerData?.ctaButton?.text?.trim() || 'Contact'
+  const ctaUrl =
+    headerData?.ctaButton?.linkType === 'page' && headerData?.ctaButton?.page?.slug
+      ? `/${headerData.ctaButton.page.slug}`
+      : headerData?.ctaButton?.customUrl || '/contact'
+  const ctaOpenInNewTab = Boolean(headerData?.ctaButton?.openInNewTab)
+
+  const isItemActive = (url: string) => {
+    if (!pathname) return false
+    if (url === '/') return pathname === '/'
+    if (url.startsWith('/#')) return false
+    return pathname === url || pathname.startsWith(`${url}/`)
+  }
+
+  return (
+    <header className="w-full bg-white transition-all">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-[71px] pt-6 lg:pt-[40px] pb-4 flex items-center justify-between">
+        {/* Left Section: Logo + Nav Capsule with exact 301px gap */}
+        <div className="flex items-center">
+          {/* 1. Brand Logo (width: 141px, height: 27.12px) */}
+          <div className="flex items-center shrink-0">
+            <DaryaLogo logoMedia={resolvedLogo} />
+          </div>
+
+          {/* 2. Floating Nav Capsule (Figma Frame 210: 723px x 46px, exactly 301px from logo) */}
+          <nav
+            aria-label="Main Navigation"
+            className="hidden xl:flex items-center justify-between w-[723px] h-[46px] bg-[#F9F9F9] rounded-[50px] px-[7px] ml-[301px]"
+          >
+            {navItems.map((item, index) => {
+              const active = isItemActive(item.url)
+              return (
+                <Link
+                  key={`nav-item-${index}`}
+                  href={item.url}
+                  target={item.openInNewTab ? '_blank' : undefined}
+                  rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
+                  className={`inline-flex items-center gap-[6px] rounded-[29px] text-[14px] leading-[21px] font-sans transition-all whitespace-nowrap ${
+                    active
+                      ? 'bg-[rgba(2,178,139,0.08)] text-[#05937A] font-semibold px-[18px] py-[6.5px]'
+                      : 'text-[#252525] font-normal px-[14px] py-[6.5px] hover:text-[#05937A] hover:bg-black/2'
+                  }`}
+                >
+                  {/* Figma Ellipse 46: 6px x 6px #02B28B */}
+                  <span
+                    className="w-[6px] h-[6px] rounded-full shrink-0 bg-[#02B28B]"
+                    aria-hidden="true"
+                  />
+                  <span>{item.label}</span>
+                </Link>
+              )
+            })}
+          </nav>
+        </div>
+
+        {/* 3. Right: Contact Button (Figma Frame 3: 133px x 46px, #124B41, rounded 62px) */}
+        <div className="hidden xl:flex items-center shrink-0">
+          <Link
+            href={ctaUrl}
+            target={ctaOpenInNewTab ? '_blank' : undefined}
+            rel={ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
+            className="min-w-[133px] h-[46px] rounded-[62px] bg-[#124B41] hover:bg-[#0D3831] text-white flex items-center justify-center px-[25px] py-[12.5px] gap-[10px] text-[14px] font-normal leading-[21px] transition-all active:scale-98 shrink-0 shadow-xs whitespace-nowrap"
+          >
+            <span>{ctaLabel}</span>
+            {/* akar-icons:arrow-up-right: 16px x 16px rotated 14deg */}
+            <ArrowUpRight
+              size={16}
+              strokeWidth={2.2}
+              className="rotate-[14deg] shrink-0 text-white"
+            />
+          </Link>
+        </div>
+
+        {/* 4. Mobile / Tablet Hamburger Button */}
+        <div className="flex xl:hidden items-center">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+            className="p-2 rounded-xl text-[#124B41] hover:bg-[#F9F9F9] transition-colors"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {/* 5. Mobile Menu Drawer */}
+      {mobileMenuOpen && (
+        <div className="xl:hidden border-b border-[#EDEDED] bg-white px-6 py-4 shadow-lg animate-in slide-in-from-top-2 duration-200">
+          <div className="flex flex-col gap-2">
+            {navItems.map((item, index) => {
+              const active = isItemActive(item.url)
+              return (
+                <Link
+                  key={`mobile-nav-${index}`}
+                  href={item.url}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center gap-[8px] px-4 py-2.5 rounded-[29px] text-[14px] leading-[21px] font-sans ${
+                    active
+                      ? 'bg-[rgba(2,178,139,0.08)] text-[#05937A] font-semibold'
+                      : 'text-[#252525] font-normal hover:bg-[#F9F9F9]'
+                  }`}
+                >
+                  <span className="w-[6px] h-[6px] rounded-full bg-[#02B28B] shrink-0" />
+                  <span>{item.label}</span>
+                </Link>
+              )
+            })}
+
+            <div className="pt-3 border-t border-gray-100 mt-1">
+              <Link
+                href={ctaUrl}
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-center gap-[10px] h-[46px] rounded-[62px] bg-[#124B41] text-white text-[14px] font-normal"
+              >
+                <span>{ctaLabel}</span>
+                <ArrowUpRight size={16} strokeWidth={2.2} className="rotate-[14deg]" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  )
+}
+
+export default Header

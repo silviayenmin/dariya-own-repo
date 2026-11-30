@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* ==========================================================================
+       1. BRAND COLOR SYSTEM (Defaults to #124B41 Forest Teal)
+       ========================================================================== */
+    --color-primary: #124B41;
+    --color-primary-hover: #0D3831;
+    --color-accent: #2DD4BF;
+    --color-accent-hover: #14B8A6;
+
+    --color-bg: #FFFFFF;
+    --color-surface: #F9F9F9;
+    --color-surface-hover: #F2F2F2;
+    --color-border: #EDEDED;
+
+    --color-text: #252525;
+    --color-text-muted: #64748B;
+    --color-text-heading: #124B41;
+
+    --color-pill-bg: #F9F9F9;
+    --color-pill-active: rgba(2, 178, 139, 0.08);
+    --color-pill-active-text: #05937A;
+    --color-pill-inactive-text: #252525;
+    --color-pill-dot: #02B28B;
+
+    /* ==========================================================================
+       2. GLOBAL TYPOGRAPHY SYSTEM (Change here to affect all components)
+       ========================================================================== */
+    /* Primary Body Font */
+    --font-sans: var(--font-poppins), 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    
+    /* Heading Font */
+    --font-heading: var(--font-poppins), 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+    /* Headings Scale */
+    --text-h1: clamp(2.25rem, 5vw, 3.75rem);   /* 36px - 60px */
+    --text-h2: clamp(1.875rem, 4vw, 2.75rem);  /* 30px - 44px */
+    --text-h3: clamp(1.5rem, 3vw, 2rem);       /* 24px - 32px */
+    --text-h4: clamp(1.25rem, 2.5vw, 1.5rem);  /* 20px - 24px */
+    --text-h5: 1.125rem;                       /* 18px */
+    --text-h6: 1rem;                           /* 16px */
+
+    /* Body Text Scale */
+    --text-body-lg: 1.125rem;                  /* 18px */
+    --text-body: 1rem;                         /* 16px */
+    --text-body-sm: 0.875rem;                  /* 14px */
+    --text-caption: 0.75rem;                   /* 12px */
+
+    /* Font Weights */
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+
+    /* Line Heights */
+    --leading-tight: 1.15;
+    --leading-snug: 1.25;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.65;
+
+    /* Letter Spacing */
+    --tracking-tighter: -0.04em;
+    --tracking-tight: -0.02em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0.04em;
+
+    /* ==========================================================================
+       3. GLOBAL SPACING & LAYOUT SYSTEM (Change here to affect all components)
+       ========================================================================== */
+    /* Container Max Width */
+    --container-width: 1440px;
+
+    /* Horizontal Outer Gutters (Left/Right margins, matching Figma 71px) */
+    --gutter-x: clamp(1.25rem, 5vw, 4.4375rem); /* 20px on mobile, 71px on 1440px */
+
+    /* Section Vertical Spacings (Gap between sections/blocks) */
+    --section-py-sm: clamp(2.5rem, 5vw, 4rem);    /* 40px - 64px */
+    --section-py: clamp(4rem, 8vw, 7.5rem);        /* 64px - 120px standard section spacing */
+    --section-py-lg: clamp(5rem, 10vw, 9.375rem); /* 80px - 150px large hero/impact sections */
+
+    /* Inner Component Gaps */
+    --gap-elements: 1.5rem;   /* 24px */
+    --gap-cards: 1.75rem;     /* 28px */
+    --gap-grid: 2rem;         /* 32px */
+
+    /* Corner Radii */
+    --radius-pill: 9999px;
+    --radius-card: 1.25rem;   /* 20px */
+    --radius-input: 0.625rem; /* 10px */
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Universal Headings Mapping */
+  h1 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h1);
+    font-weight: var(--font-weight-extrabold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tighter);
+    color: var(--color-text-heading);
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h2);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text-heading);
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text-heading);
+  }
+
+  h4 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h4);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-normal);
+    color: var(--color-text-heading);
+  }
+
+  h5 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h5);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-normal);
+    color: var(--color-text);
+  }
+
+  h6 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h6);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+  }
+
+  p {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-muted);
+  }
+
+  /* Reusable Section Container Helper */
+  .section-container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--gutter-x);
+    padding-right: var(--gutter-x);
+  }
+
+  .section-spacing {
+    padding-top: var(--section-py);
+    padding-bottom: var(--section-py);
+  }
+
+  .section-spacing-lg {
+    padding-top: var(--section-py-lg);
+    padding-bottom: var(--section-py-lg);
+  }
+
+  /* ==========================================================================
+     HERO MOVING MARQUEE ANIMATIONS (60fps GPU Accelerated)
+     ========================================================================== */
+  @keyframes marquee-scroll-left {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes marquee-scroll-right {
+    0% {
+      transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .animate-marquee-left {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll-left 28s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee-slow {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll-left 38s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee-logos {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll-left 24s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-pause:hover .animate-marquee-left,
+  .marquee-pause:hover .animate-marquee-slow,
+  .marquee-pause:hover .animate-marquee-logos {
+    animation-play-state: paused;
+  }
+}
