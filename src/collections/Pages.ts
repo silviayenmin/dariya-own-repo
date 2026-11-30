@@ -5,6 +5,7 @@ import { canCreatePage, canReadPage, canEditPage, canDeletePage, checkRole, enfo
 import { createdByField, createdByCardField } from '../fields/createdBy'
 import { colorField } from '../fields/colorField'
 import { HeroBlock } from '../blocks/HeroBlock'
+import { ComparisonBlock } from '../blocks/ComparisonBlock'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -154,7 +155,7 @@ export const Pages: CollectionConfig = {
               name: 'layout',
               type: 'blocks',
               label: 'Page Layout Sections (Blocks)',
-              blocks: [HeroBlock],
+              blocks: [HeroBlock, ComparisonBlock],
               admin: {
                 initCollapsed: false,
                 description: 'Build your page visually by adding sections (e.g. Hero Section).',

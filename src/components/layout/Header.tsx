@@ -25,6 +25,7 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
   { label: 'Integrations', url: '/#integrations' },
   { label: 'Resources', url: '/#resources' },
   { label: 'About', url: '/#about' },
+  { label: 'Contact', url: '/#contact' },
 ]
 
 export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
@@ -53,11 +54,11 @@ export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
   const navItems = cmsItems.length > 0 ? cmsItems : DEFAULT_NAV_ITEMS
 
   // CTA Button: Pure Admin-driven, with robust code fallback if empty in admin
-  const ctaLabel = headerData?.ctaButton?.text?.trim() || 'Contact'
+  const ctaLabel = headerData?.ctaButton?.text?.trim() || 'Get Started'
   const ctaUrl =
     headerData?.ctaButton?.linkType === 'page' && headerData?.ctaButton?.page?.slug
       ? `/${headerData.ctaButton.page.slug}`
-      : headerData?.ctaButton?.customUrl || '/contact'
+      : headerData?.ctaButton?.customUrl || '/get-started'
   const ctaOpenInNewTab = Boolean(headerData?.ctaButton?.openInNewTab)
 
   const isItemActive = (url: string) => {
@@ -76,43 +77,44 @@ export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
           <DaryaLogo logoMedia={resolvedLogo} />
         </div>
 
-        {/* 2. Floating Nav Capsule (Figma Frame 210: 723px x 46px, centered) */}
-        <nav
-          aria-label="Main Navigation"
-          className="hidden xl:flex items-center justify-between w-[723px] h-[46px] bg-[#F9F9F9] rounded-[50px] px-[7px] mx-auto"
-        >
-          {navItems.map((item, index) => {
-            const active = isItemActive(item.url)
-            return (
-              <Link
-                key={`nav-item-${index}`}
-                href={item.url}
-                target={item.openInNewTab ? '_blank' : undefined}
-                rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                className={`inline-flex items-center gap-[6px] rounded-[29px] text-[14px] leading-[21px] font-sans transition-all whitespace-nowrap ${
-                  active
-                    ? 'bg-[rgba(2,178,139,0.08)] text-[#05937A] font-semibold px-[18px] py-[6.5px]'
-                    : 'text-[#252525] font-normal px-[14px] py-[6.5px] hover:text-[#05937A] hover:bg-black/2'
-                }`}
-              >
-                {/* Figma Ellipse 46: 6px x 6px #02B28B */}
-                <span
-                  className="w-[6px] h-[6px] rounded-full shrink-0 bg-[#02B28B]"
-                  aria-hidden="true"
-                />
-                <span>{item.label}</span>
-              </Link>
-            )
-          })}
-        </nav>
+        {/* 2. Right Group: Floating Nav Capsule + Get Started Button (Matching Image 2 Figma) */}
+        <div className="hidden xl:flex items-center gap-3 lg:gap-4 shrink-0">
+          {/* Floating Nav Capsule (Frame 210: rounded 50px) */}
+          <nav
+            aria-label="Main Navigation"
+            className="flex items-center justify-between h-[46px] bg-[#F9F9F9] rounded-[50px] px-[8px] gap-0.5"
+          >
+            {navItems.map((item, index) => {
+              const active = isItemActive(item.url)
+              return (
+                <Link
+                  key={`nav-item-${index}`}
+                  href={item.url}
+                  target={item.openInNewTab ? '_blank' : undefined}
+                  rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
+                  className={`inline-flex items-center gap-[6px] rounded-[29px] text-[14px] leading-[21px] font-sans transition-all whitespace-nowrap ${
+                    active
+                      ? 'bg-[rgba(2,178,139,0.08)] text-[#05937A] font-semibold px-[16px] py-[6.5px]'
+                      : 'text-[#252525] font-normal px-[12px] py-[6.5px] hover:text-[#05937A] hover:bg-black/2'
+                  }`}
+                >
+                  {/* Figma Ellipse 46: 6px x 6px #02B28B */}
+                  <span
+                    className="w-[6px] h-[6px] rounded-full shrink-0 bg-[#02B28B]"
+                    aria-hidden="true"
+                  />
+                  <span>{item.label}</span>
+                </Link>
+              )
+            })}
+          </nav>
 
-        {/* 3. Right: Contact Button (Figma Frame 3: 133px x 46px, #124B41, rounded 62px) */}
-        <div className="hidden xl:flex items-center shrink-0">
+          {/* Right: Get Started Button (Figma Frame 3: #124B41, rounded 62px) */}
           <Link
             href={ctaUrl}
             target={ctaOpenInNewTab ? '_blank' : undefined}
             rel={ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
-            className="min-w-[133px] h-[46px] rounded-[62px] bg-[#124B41] hover:bg-[#0D3831] text-white flex items-center justify-center px-[25px] py-[12.5px] gap-[10px] text-[14px] font-normal leading-[21px] transition-all active:scale-98 shrink-0 shadow-xs whitespace-nowrap"
+            className="min-w-[140px] h-[46px] rounded-[62px] bg-[#124B41] hover:bg-[#0D3831] text-white flex items-center justify-center px-[22px] py-[12.5px] gap-[10px] text-[14px] font-normal leading-[21px] transition-all active:scale-98 shrink-0 shadow-xs whitespace-nowrap"
           >
             <span>{ctaLabel}</span>
             {/* akar-icons:arrow-up-right: 16px x 16px rotated 14deg */}

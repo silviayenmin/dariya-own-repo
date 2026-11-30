@@ -5,6 +5,7 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { AOSInit } from '@/components/common/AOSInit'
 import './styles.css'
 
 const poppins = Poppins({
@@ -166,6 +167,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${poppins.variable} ${ubuntu.variable}`}>
       <body className="bg-white text-[#252525] font-sans selection:bg-[#E2F1ED] selection:text-[#124B41]">
+        <AOSInit />
         <Header headerData={headerData} siteSettings={siteSettingsData} />
         <main className="w-full">{children}</main>
         <Footer footerData={footerData} />

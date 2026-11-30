@@ -21,6 +21,7 @@
     "@payloadcms/storage-s3": "3.89.0",
     "@payloadcms/ui": "3.89.0",
     "@tailwindcss/postcss": "^4.3.3",
+    "aos": "^2.3.4",
     "clsx": "^2.1.1",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
@@ -36,6 +37,7 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@types/aos": "^3.0.8",
     "@types/node": "22.19.9",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "19.2.14",

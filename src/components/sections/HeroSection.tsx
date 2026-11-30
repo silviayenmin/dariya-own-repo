@@ -60,7 +60,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   tabletAlt = 'Darya Restaurant Management POS & Orders System',
   description = 'From orders and kitchen operations to inventory, workforce and financial performance, Darya connects every part of your restaurant business in one platform.',
   userCount = '2.3M+',
-  userSubtext = 'Trusted to use by millions users over 140 countries',
+  userSubtext = 'Trusted to use by millions users\nover 140 countries',
   avatarImage,
   marqueeText = 'MANAGEMENT • ORGANIZE •',
   bannerHeading = 'Collaborating with industry leaders to\ntransform financial services.',
@@ -95,6 +95,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }
     return bannerHeading
   }, [bannerHeading])
+
+  // Ensure user subtext splits into exact two lines matching Figma
+  const formattedUserSubtext = useMemo(() => {
+    if (!userSubtext || typeof userSubtext !== 'string') return ''
+    if (userSubtext.includes('Trusted to use by millions users over 140 countries')) {
+      return userSubtext.replace(
+        'Trusted to use by millions users over 140 countries',
+        'Trusted to use by millions users\nover 140 countries',
+      )
+    }
+    return userSubtext
+  }, [userSubtext])
 
   // Parse marquee words from marqueeText prop
   const marqueeKeywords = useMemo(() => {
@@ -166,15 +178,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             - Tablet (768px-1023px): 2 columns: Top-Left Heading & CTA, Top-Right Description & Avatars, Bottom-Center Tablet Mockup (overlapping)
             - Desktop (1024px+): Exact 12-column Figma layout (Left: Heading/CTA, Center: Tablet, Right: Description/Avatars)
         */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-x-8 md:gap-y-10 lg:gap-2 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-x-8 md:gap-y-10 lg:gap-0 items-start">
           
           {/* Left Column: Heading via Reusable Common SectionHeading Component & Pill CTA */}
-          <div className="col-span-1 md:col-span-1 lg:col-span-4 order-1 lg:order-1 flex flex-col items-start lg:pr-2 pb-2 md:pb-0 lg:pb-[70px] relative z-20">
+          <div
+            data-aos="fade-up"
+            data-aos-duration="800"
+            className="col-span-1 md:col-span-1 lg:col-span-4 order-1 lg:order-1 flex flex-col items-start lg:pr-2 pb-0 relative z-20"
+          >
             <SectionHeading
               titleAs="h1"
               align="left"
               className="!gap-0"
-              actionsStyle={{ marginTop: 'clamp(20px, 3.5vw, 38px)' }}
+              actionsStyle={{ marginTop: 'clamp(18px, 2.5vw, 30px)' }}
               lines={[
                 { text: headlineTeal, color: '#02B28B' },
                 { text: headlineDark, color: '#18181B' },
@@ -196,10 +212,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
           </div>
 
-          {/* Right Column: Narrative Copy & Social Proof (Placed alongside heading on tablet, under heading on mobile) */}
-          <div className="col-span-1 md:col-span-1 lg:col-span-3 order-2 lg:order-3 flex flex-col items-start relative z-20 pt-0 md:pt-1 lg:pt-[54px] pl-0 lg:pl-6 pb-2 md:pb-0 lg:pb-12">
+          {/* Right Column: Narrative Copy & Social Proof */}
+          <div
+            data-aos="fade-up"
+            data-aos-duration="800"
+            data-aos-delay="250"
+            className="col-span-1 md:col-span-1 lg:col-span-3 order-2 lg:order-3 flex flex-col items-start relative z-20 pt-0 md:pt-1 lg:pt-[50px] pl-0 lg:pl-3 xl:pl-5 pb-0"
+          >
             <p
-              className="text-[#4A4A4A] m-0 max-w-full sm:max-w-[340px] lg:max-w-[290px]"
+              className="text-[#4A4A4A] m-0 max-w-full sm:max-w-[320px] lg:max-w-[255px]"
               style={{
                 fontFamily: "'Roboto', var(--font-roboto), sans-serif",
                 fontWeight: 400,
@@ -213,7 +234,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </p>
 
             {/* Social Proof (Avatar Stack + 2.3M+ Stat) */}
-            <div className="flex flex-col items-start mt-4 sm:mt-6 lg:mt-[44px] ml-0 lg:ml-[14px]">
+            <div className="flex flex-col items-start mt-4 sm:mt-6 lg:mt-[40px] xl:mt-[46px] ml-0">
               {/* Top Row: Overlapping Avatars + 2.3M+ Counter */}
               <div className="flex items-center gap-2.5">
                 <div className="relative w-[72px] h-[32px] shrink-0">
@@ -239,32 +260,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </span>
               </div>
 
-              {/* Bottom Row: Subtext directly underneath */}
+              {/* Bottom Row: Subtext directly underneath - EXACTLY 2 LINES matching Figma */}
               <p
-                className="text-[#64748B] mt-2 text-left m-0 whitespace-pre-line"
+                className="text-[#64748B] mt-1.5 text-left m-0 whitespace-pre-line max-w-[210px]"
                 style={{
                   fontFamily: "'Roboto', var(--font-roboto), sans-serif",
                   fontWeight: 400,
                   fontStyle: 'normal',
                   fontSize: '12px',
-                  lineHeight: '130%',
+                  lineHeight: '135%',
                   letterSpacing: '0%',
-                  marginLeft: '4px',
                 }}
               >
-                {userSubtext}
+                {formattedUserSubtext}
               </p>
             </div>
           </div>
 
-          {/* Center Column: 3D POS Tablet Mockup (Centered below heading+copy on tablet/mobile, centered between them on desktop) */}
-          <div className="col-span-1 md:col-span-2 lg:col-span-5 order-3 lg:order-2 flex items-start justify-center relative z-20 pt-2 md:pt-4 lg:pt-0 mt-0">
+          {/* Center Column: 3D POS Tablet Mockup */}
+          <div
+            data-aos="zoom-in-up"
+            data-aos-duration="900"
+            data-aos-delay="150"
+            className="col-span-1 md:col-span-2 lg:col-span-5 order-3 lg:order-2 flex items-start justify-center relative z-20 pt-2 md:pt-4 lg:pt-0 mt-0"
+          >
             {/* Ambient background glow behind tablet */}
             <div className="absolute w-[260px] sm:w-[320px] lg:w-[360px] h-[260px] sm:h-[320px] lg:h-[360px] bg-[#2DD4BF]/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
-            <div className="relative w-[280px] min-[380px]:w-[320px] sm:w-[420px] lg:w-[490px] xl:w-[530px] h-[240px] min-[380px]:h-[280px] sm:h-[370px] lg:h-[430px] xl:h-[465px] -mb-6 sm:-mb-10 lg:-mb-[52px] xl:-mb-[56px] transition-transform duration-300 hover:scale-[1.01] drop-shadow-xl">
+            <div className="relative w-[280px] min-[380px]:w-[320px] sm:w-[420px] lg:w-[490px] xl:w-[530px] h-[240px] min-[380px]:h-[280px] sm:h-[370px] lg:h-[430px] xl:h-[465px] -mb-2 sm:-mb-4 lg:mb-0 xl:mb-0 transition-transform duration-300 hover:scale-[1.01] drop-shadow-xl">
               {/* Figma Teal Crosshair Asset */}
-              <div className="absolute top-[22px] sm:top-[28px] lg:top-[34px] -right-[8px] sm:-right-[12px] lg:-right-[20px] w-[24px] sm:w-[30px] lg:w-[34px] h-[24px] sm:h-[30px] lg:h-[34px] pointer-events-none select-none z-30">
+              <div
+                data-aos="zoom-in"
+                data-aos-duration="600"
+                data-aos-delay="450"
+                className="absolute top-[22px] sm:top-[28px] lg:top-[34px] -right-[8px] sm:-right-[12px] lg:-right-[20px] w-[24px] sm:w-[30px] lg:w-[34px] h-[24px] sm:h-[30px] lg:h-[34px] pointer-events-none select-none z-30"
+              >
                 <Image
                   src="/images/hero-crosshair.png"
                   alt=""
@@ -294,7 +324,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
          Center tablet stand overlaps right over the top edge and marquee.
          Exact Figma Frame: 1440px max-width, strictly centered with 71px padding
          ========================================================================= */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[71px] relative z-10">
+      <div
+        data-aos="fade-up"
+        data-aos-duration="900"
+        data-aos-delay="200"
+        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[71px] relative z-10 -mt-4 sm:-mt-6 lg:-mt-[95px] xl:-mt-[105px]"
+      >
         <div className="relative rounded-[24px] sm:rounded-[36px] lg:rounded-[48px] overflow-hidden shadow-2xl pt-2 sm:pt-3 pb-6 sm:pb-8 bg-[#09483E]">
           
           {/* Authentic Silk Wavy Teal Texture from Figma */}
@@ -389,6 +424,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
              CENTER MESSAGE: Collaborating with industry leaders to transform financial services.
              --------------------------------------------------------------------- */}
           <div
+            data-aos="fade-up"
+            data-aos-duration="750"
+            data-aos-delay="300"
             className="relative z-10 w-full px-4 sm:px-8 lg:px-12 flex justify-center items-center"
             style={{ marginBottom: 'clamp(20px, 3vw, 29px)' }}
           >
@@ -414,7 +452,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
              the center zone are dynamically illuminated to 100% pure bright white
              via a fixed viewport mask, while fading smoothly towards the edges!
              --------------------------------------------------------------------- */}
-          <div className="relative z-10 w-full pt-1 pb-1 overflow-hidden marquee-pause">
+          <div
+            data-aos="fade-up"
+            data-aos-duration="750"
+            data-aos-delay="400"
+            className="relative z-10 w-full pt-1 pb-1 overflow-hidden marquee-pause"
+          >
             {/* Center ambient spotlight glow */}
             <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[380px] sm:w-[460px] h-[36px] bg-white/[0.08] blur-xl pointer-events-none rounded-full" />
 

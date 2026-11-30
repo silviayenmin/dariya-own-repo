@@ -154,47 +154,74 @@ export interface Page {
    * Build your page visually by adding sections (e.g. Hero Section).
    */
   layout?:
-    | {
-        headlineTeal?: string | null;
-        headlineDark?: string | null;
-        headlineItalic?: string | null;
-        ctaText?: string | null;
-        ctaUrl?: string | null;
-        /**
-         * Upload high-res mockup PNG with transparent background. Falls back to default POS mockup.
-         */
-        tabletImage?: (number | null) | Media;
-        tabletAlt?: string | null;
-        description?: string | null;
-        userCount?: string | null;
-        /**
-         * Cluster of 3 customer avatar circles. Falls back to default if unset.
-         */
-        avatarImage?: (number | null) | Media;
-        userSubtext?: string | null;
-        /**
-         * Repeated automatically in the background ticker above the divider line.
-         */
-        marqueeText?: string | null;
-        bannerHeading?: string | null;
-        /**
-         * Custom silk/texture image for the curved banner. Falls back to default teal silk texture.
-         */
-        bannerBgImage?: (number | null) | Media;
-        /**
-         * Add custom client / partner logos. If left empty, default partner logos (Kyan, Logoipsum, Circle, Stari, Hexa, Acme, Amara) will display automatically.
-         */
-        partnerLogos?:
-          | {
-              name?: string | null;
-              logo?: (number | null) | Media;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'hero';
-      }[]
+    | (
+        | {
+            headlineTeal?: string | null;
+            headlineDark?: string | null;
+            headlineItalic?: string | null;
+            ctaText?: string | null;
+            ctaUrl?: string | null;
+            /**
+             * Upload high-res mockup PNG with transparent background. Falls back to default POS mockup.
+             */
+            tabletImage?: (number | null) | Media;
+            tabletAlt?: string | null;
+            description?: string | null;
+            userCount?: string | null;
+            /**
+             * Cluster of 3 customer avatar circles. Falls back to default if unset.
+             */
+            avatarImage?: (number | null) | Media;
+            userSubtext?: string | null;
+            /**
+             * Repeated automatically in the background ticker above the divider line.
+             */
+            marqueeText?: string | null;
+            bannerHeading?: string | null;
+            /**
+             * Custom silk/texture image for the curved banner. Falls back to default teal silk texture.
+             */
+            bannerBgImage?: (number | null) | Media;
+            /**
+             * Add custom client / partner logos. If left empty, default partner logos (Kyan, Logoipsum, Circle, Stari, Hexa, Acme, Amara) will display automatically.
+             */
+            partnerLogos?:
+              | {
+                  name?: string | null;
+                  logo?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            badgeText?: string | null;
+            headlineMain?: string | null;
+            headlineHighlight?: string | null;
+            headlineEnd?: string | null;
+            oldWaySubtitle?: string | null;
+            oldWayTitle?: string | null;
+            oldWayItems?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            newWaySubtitle?: string | null;
+            newWayTitle?: string | null;
+            newWayItems?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'comparison';
+          }
+      )[]
     | null;
   summary?: string | null;
   content?: {
@@ -606,6 +633,32 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     name?: T;
                     logo?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        comparison?:
+          | T
+          | {
+              badgeText?: T;
+              headlineMain?: T;
+              headlineHighlight?: T;
+              headlineEnd?: T;
+              oldWaySubtitle?: T;
+              oldWayTitle?: T;
+              oldWayItems?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              newWaySubtitle?: T;
+              newWayTitle?: T;
+              newWayItems?:
+                | T
+                | {
+                    text?: T;
                     id?: T;
                   };
               id?: T;

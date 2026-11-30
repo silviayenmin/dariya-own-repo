@@ -1,6 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap');
 @import "tailwindcss";
 
+@theme {
+  --font-poppins: var(--font-poppins), 'Poppins', sans-serif;
+  --font-ubuntu: var(--font-ubuntu), 'Ubuntu', sans-serif;
+  --font-roboto: 'Roboto', sans-serif;
+}
+
 @layer base {
   :root {
     /* ==========================================================================
