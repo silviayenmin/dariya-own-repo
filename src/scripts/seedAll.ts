@@ -5,6 +5,7 @@ const steps = [
   { name: '1. Default Role Permissions', script: 'seedRoles.ts' },
   { name: '2. Super Admin Account', script: 'resetAdminPassword.ts' },
   { name: '3. Header & Footer Menu Groups', script: 'seedMenus.ts' },
+  { name: '4. Home Page & Hero Section Block', script: 'seedHomePage.ts' },
 ]
 
 async function runAllSeeds() {

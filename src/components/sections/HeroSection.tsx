@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useMemo } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
@@ -13,10 +13,40 @@ export interface HeroSectionProps {
   headlineItalic?: string
   ctaText?: string
   ctaUrl?: string
+  ctaButton?: {
+    text?: string
+    linkType?: 'page' | 'custom'
+    page?: any
+    customUrl?: string
+    openInNewTab?: boolean
+  }
+  tabletImage?: any
+  tabletAlt?: string
   description?: string
   userCount?: string
   userSubtext?: string
+  avatarImage?: any
+  marqueeText?: string
   bannerHeading?: string
+  bannerBgImage?: any
+  partnerLogos?: Array<{
+    name?: string
+    logo?: any
+  }>
+}
+
+/**
+ * Helper to safely extract image URL from string or Payload Media relation object
+ */
+function resolveMediaUrl(media: any, fallback: string): string {
+  if (!media) return fallback
+  if (typeof media === 'string') {
+    return media.startsWith('http') || media.startsWith('/') ? media : fallback
+  }
+  if (typeof media === 'object' && media.url) {
+    return media.url
+  }
+  return fallback
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -25,13 +55,73 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   headlineItalic = 'seamlessly.',
   ctaText = 'See How It Works',
   ctaUrl = '#how-it-works',
+  ctaButton,
+  tabletImage,
+  tabletAlt = 'Darya Restaurant Management POS & Orders System',
   description = 'From orders and kitchen operations to inventory, workforce and financial performance, Darya connects every part of your restaurant business in one platform.',
   userCount = '2.3M+',
   userSubtext = 'Trusted to use by millions users over 140 countries',
+  avatarImage,
+  marqueeText = 'MANAGEMENT • ORGANIZE •',
   bannerHeading = 'Collaborating with industry leaders to transform financial services.',
+  bannerBgImage,
+  partnerLogos,
 }) => {
-  // Exact words per Figma specs: MANAGEMENT • ORGANIZE •
-  const marqueeKeywords = ['MANAGEMENT', '•', 'ORGANIZE', '•', 'MANAGEMENT', '•', 'ORGANIZE', '•']
+  // Resolve CTA button text and link
+  const resolvedCtaText = ctaButton?.text || ctaText || 'See How It Works'
+  const resolvedCtaUrl =
+    ctaButton?.linkType === 'page' && ctaButton?.page?.slug
+      ? `/${ctaButton.page.slug === 'home' ? '' : ctaButton.page.slug}`
+      : ctaButton?.customUrl || ctaUrl || '#how-it-works'
+  const isExternalCta = ctaButton?.openInNewTab || false
+
+  // Resolve media URLs
+  const resolvedTabletImg = resolveMediaUrl(tabletImage, '/images/hero-tablet-mockup.png?v=3')
+  const resolvedTabletAlt =
+    tabletAlt ||
+    (typeof tabletImage === 'object' && tabletImage?.alt) ||
+    'Darya Restaurant Management POS & Orders System'
+  const resolvedAvatarImg = resolveMediaUrl(avatarImage, '/images/hero-avatars-cluster.png')
+  const resolvedBannerBg = resolveMediaUrl(bannerBgImage, '/images/hero-teal-silk-bg.jpg')
+
+  // Parse marquee words from marqueeText prop
+  const marqueeKeywords = useMemo(() => {
+    if (!marqueeText || typeof marqueeText !== 'string') {
+      return ['MANAGEMENT', '•', 'ORGANIZE', '•', 'MANAGEMENT', '•', 'ORGANIZE', '•']
+    }
+    const words = marqueeText.split(/\s+/).filter(Boolean)
+    // Ensure sufficient loop length for seamless infinite animation
+    return words.length < 6 ? [...words, ...words, ...words] : words
+  }, [marqueeText])
+
+  // Custom or fallback partner logos
+  const renderedPartnerLogos = useMemo(() => {
+    if (Array.isArray(partnerLogos) && partnerLogos.length > 0) {
+      return partnerLogos.map((item, idx) => {
+        const logoUrl = resolveMediaUrl(item?.logo, '')
+        return {
+          name: item?.name || `Partner ${idx + 1}`,
+          element: logoUrl ? (
+            <Image
+              src={logoUrl}
+              alt={item?.name || 'Partner Logo'}
+              width={100}
+              height={28}
+              className="h-6 w-auto object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
+            />
+          ) : (
+            <span className="text-white font-bold text-sm tracking-widest uppercase opacity-85 hover:opacity-100 transition-opacity">
+              {item?.name}
+            </span>
+          ),
+        }
+      })
+    }
+    return PartnerLogos.map((p) => ({
+      name: p.name,
+      element: p.svg,
+    }))
+  }, [partnerLogos])
 
   return (
     <section className="w-full bg-white font-sans overflow-hidden pt-4 sm:pt-6 pb-8 sm:pb-12">
@@ -58,14 +148,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </svg>
         </div>
 
-        {/* 3-Column Layout: Left (Heading), Center (Tablet Mockup), Right (Copy & Social Proof)
-            Figma Vertical Alignment:
-            - Left: "Run and manage" starts at top
-            - Center: Tablet mockup stands tall (top edge sits slightly higher than heading, -mt-7)
-            - Center: Tablet stand overlaps top of teal banner by ~52px (subtle authentic overlap)
-            - Right: Paragraph starts level with line 3 of heading (pt-[54px])
-            - Right: Avatars & 2.3M+ stat align horizontally with "See How It Works" button
-        */}
+        {/* 3-Column Layout: Left (Heading), Center (Tablet Mockup), Right (Copy & Social Proof) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-2 items-start">
           
           {/* Left Column: Heading via Reusable Common SectionHeading Component & Pill CTA */}
@@ -82,10 +165,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               ]}
               actions={
                 <Link
-                  href={ctaUrl}
+                  href={resolvedCtaUrl}
+                  target={isExternalCta ? '_blank' : undefined}
+                  rel={isExternalCta ? 'noopener noreferrer' : undefined}
                   className="inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-[#EBF5F2] hover:bg-[#E0EFEA] text-[#124B41] font-medium text-[14px] sm:text-[15px] transition-all duration-200 active:scale-95 group shadow-2xs"
                 >
-                  <span>{ctaText}</span>
+                  <span>{resolvedCtaText}</span>
                   <span className="w-8 h-8 rounded-full bg-[#02B28B] group-hover:bg-[#009B77] text-white flex items-center justify-center transition-transform group-hover:scale-105 shadow-2xs">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
@@ -94,19 +179,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
           </div>
 
-          {/* Center Column: 3D POS Tablet Mockup
-              Exact Figma Specs:
-              - Reduced dimensions to match 50% banner width (~530px desktop)
-              - Positioned higher with top edge slightly above the heading (-mt-7)
-              - Authentic subtle ~52px overlap into the curved teal banner (stand rests over marquee)
-              - Teal Crosshair (+) sits right at top-right corner of tablet bezel
-          */}
+          {/* Center Column: 3D POS Tablet Mockup */}
           <div className="lg:col-span-5 flex items-start justify-center relative z-10 pt-0 -mt-2 sm:-mt-4 lg:-mt-7">
             {/* Ambient background glow behind tablet */}
             <div className="absolute w-[360px] h-[360px] bg-[#2DD4BF]/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
             <div className="relative w-[320px] sm:w-[420px] lg:w-[490px] xl:w-[530px] h-[280px] sm:h-[370px] lg:h-[430px] xl:h-[465px] lg:-mb-[52px] xl:-mb-[56px] transition-transform duration-300 hover:scale-[1.01] drop-shadow-xl">
-              {/* Figma Teal Crosshair Asset - positioned right at the top-right corner of the tablet bezel */}
+              {/* Figma Teal Crosshair Asset */}
               <div className="absolute top-[28px] sm:top-[34px] -right-[12px] sm:-right-[16px] lg:-right-[20px] w-[30px] sm:w-[34px] h-[30px] sm:h-[34px] pointer-events-none select-none z-30">
                 <Image
                   src="/images/hero-crosshair.png"
@@ -119,8 +198,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               <Image
-                src="/images/hero-tablet-mockup.png?v=3"
-                alt="Darya Restaurant Management POS & Orders System"
+                src={resolvedTabletImg}
+                alt={resolvedTabletAlt}
                 fill
                 priority
                 className="object-contain object-bottom"
@@ -128,13 +207,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Narrative Copy & Social Proof
-              Exact Figma specs:
-              - Top of paragraph aligns with heading line 3 (pt-[54px])
-              - Max-width 290px for 4 clean balanced lines
-              - Avatars + 2.3M+ stat aligned horizontally with left CTA button
-              - Subtle 14px indent relative to paragraph
-              - Clean 48px gap to teal banner */}
+          {/* Right Column: Narrative Copy & Social Proof */}
           <div
             className="lg:col-span-3 flex flex-col items-start relative z-20 pt-0 lg:pt-[54px]"
             style={{
@@ -157,12 +230,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {description}
             </p>
 
-            {/* Social Proof (Avatar Stack + 2.3M+ Stat)
-                Exact Figma specs:
-                - 44px vertical space below paragraph
-                - 14px horizontal indent
-                - 24px bold user counter with overlapping avatar cluster
-                - Clean 2-line subtitle directly below */}
+            {/* Social Proof (Avatar Stack + 2.3M+ Stat) */}
             <div
               className="flex flex-col items-start"
               style={{
@@ -174,7 +242,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="flex items-center gap-2.5">
                 <div className="relative w-[72px] h-[32px] shrink-0">
                   <Image
-                    src="/images/hero-avatars-cluster.png"
+                    src={resolvedAvatarImg}
                     alt="Trusted users"
                     fill
                     className="object-contain object-left"
@@ -195,9 +263,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </span>
               </div>
 
-              {/* Bottom Row: Subtext directly underneath (4px offset) */}
+              {/* Bottom Row: Subtext directly underneath */}
               <p
-                className="text-[#64748B] mt-2 text-left m-0"
+                className="text-[#64748B] mt-2 text-left m-0 whitespace-pre-line"
                 style={{
                   fontFamily: "'Roboto', var(--font-roboto), sans-serif",
                   fontWeight: 400,
@@ -208,9 +276,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   marginLeft: '4px',
                 }}
               >
-                Trusted to use by millions users
-                <br />
-                over 140 countries
+                {userSubtext}
               </p>
             </div>
           </div>
@@ -226,10 +292,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="relative rounded-[32px] sm:rounded-[40px] lg:rounded-[48px] overflow-hidden shadow-2xl pt-2 sm:pt-3 pb-6 sm:pb-8 bg-[#09483E]">
           
-          {/* Authentic Silk Wavy Teal Texture from Figma - Vibrant & luminous */}
+          {/* Authentic Silk Wavy Teal Texture from Figma */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <Image
-              src="/images/hero-teal-silk-bg.jpg"
+              src={resolvedBannerBg}
               alt="Teal silk texture background"
               fill
               priority
@@ -239,8 +305,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* ---------------------------------------------------------------------
              FIRST MOVING ELEMENT: Huge Semi-Transparent Text Ticker Marquee
-             Typography: Ubuntu Bold 700, 135.07px, 110% line-height, -4% tracking
-             Positioned right near the top so the tablet stand rests over the middle
              --------------------------------------------------------------------- */}
           <div className="relative z-10 w-full overflow-hidden select-none pointer-events-none marquee-pause pt-1 pb-0">
             <div className="animate-marquee-slow flex items-center whitespace-nowrap">
@@ -296,7 +360,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* ---------------------------------------------------------------------
              EXACT FIGMA GLOWING DIVIDER LINE (796x1 PNG)
-             Exact Figma specs: 57.79px space from marquee text above, 71px space to text below
              --------------------------------------------------------------------- */}
           <div
             className="relative z-10 w-full px-6 sm:px-12 flex justify-center items-center"
@@ -319,15 +382,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* ---------------------------------------------------------------------
              CENTER MESSAGE: Collaborating with industry leaders to transform financial services.
-             Exact Figma specs: Ubuntu 400, 28px, line-height 130%, letter-spacing -4%
-             Strictly centered horizontally, exact 29px gap to partner logos below
              --------------------------------------------------------------------- */}
           <div
             className="relative z-10 w-full px-6 sm:px-12 flex justify-center items-center"
             style={{ marginBottom: '29px' }}
           >
             <p
-              className="text-white text-center m-0"
+              className="text-white text-center m-0 whitespace-pre-line"
               style={{
                 fontFamily: "'Ubuntu', var(--font-ubuntu), sans-serif",
                 fontWeight: 400,
@@ -338,37 +399,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 textAlign: 'center',
               }}
             >
-              Collaborating with industry leaders to
-              <br className="hidden sm:inline" /> transform financial services.
+              {bannerHeading}
             </p>
           </div>
 
           {/* ---------------------------------------------------------------------
              SECOND MOVING ELEMENT: Infinite Partner Logos Marquee
-             Pure bright white logos over the silk background - clean, no dark bar
              --------------------------------------------------------------------- */}
           <div className="relative z-10 w-full overflow-hidden marquee-pause pt-0 pb-1">
             <div className="animate-marquee-logos flex items-center whitespace-nowrap">
               {/* Loop Set 1 */}
               <div className="flex items-center gap-12 sm:gap-16 pr-12 sm:pr-16 shrink-0">
-                {PartnerLogos.map((logo, idx) => (
+                {renderedPartnerLogos.map((logo, idx) => (
                   <div
                     key={`logo-1-${idx}`}
                     className="flex items-center justify-center shrink-0 hover:opacity-100 transition-opacity duration-200"
                   >
-                    {logo.svg}
+                    {logo.element}
                   </div>
                 ))}
               </div>
 
-              {/* Loop Set 2 (Exact duplicate for seamless 50% infinite translation) */}
+              {/* Loop Set 2 (Duplicate for seamless 50% infinite translation) */}
               <div className="flex items-center gap-12 sm:gap-16 pr-12 sm:pr-16 shrink-0">
-                {PartnerLogos.map((logo, idx) => (
+                {renderedPartnerLogos.map((logo, idx) => (
                   <div
                     key={`logo-2-${idx}`}
                     className="flex items-center justify-center shrink-0 hover:opacity-100 transition-opacity duration-200"
                   >
-                    {logo.svg}
+                    {logo.element}
                   </div>
                 ))}
               </div>

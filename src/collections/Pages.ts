@@ -4,6 +4,7 @@ import { createAutoSlugHook } from '../utils/slugify'
 import { canCreatePage, canReadPage, canEditPage, canDeletePage, checkRole, enforcePublishPermission } from '../access/roles'
 import { createdByField, createdByCardField } from '../fields/createdBy'
 import { colorField } from '../fields/colorField'
+import { HeroBlock } from '../blocks/HeroBlock'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -150,6 +151,16 @@ export const Pages: CollectionConfig = {
               },
             },
             {
+              name: 'layout',
+              type: 'blocks',
+              label: 'Page Layout Sections (Blocks)',
+              blocks: [HeroBlock],
+              admin: {
+                initCollapsed: false,
+                description: 'Build your page visually by adding sections (e.g. Hero Section).',
+              },
+            },
+            {
               name: 'summary',
               type: 'textarea',
               label: 'Page Summary / Excerpt (Optional)',
@@ -161,7 +172,7 @@ export const Pages: CollectionConfig = {
             {
               name: 'content',
               type: 'richText',
-              label: 'Page Body Content',
+              label: 'Page Body Content (Optional fallback)',
             },
           ],
         },
