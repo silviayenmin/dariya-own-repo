@@ -124,13 +124,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   }, [partnerLogos])
 
   return (
-    <section className="w-full bg-white font-sans overflow-hidden pt-4 sm:pt-6 pb-8 sm:pb-12">
+    <section className="w-full bg-white font-sans overflow-hidden pt-[57px] pb-8 sm:pb-12">
       {/* =========================================================================
          1. HERO UPPER SECTION: Headline (Left) - Tablet 3D (Center) - Social (Right)
          Left and Right columns stay cleanly on the white canvas.
          Only the Center Tablet hangs down and overlaps into the teal banner!
+         Exact Figma Frame: 1440px max-width, strictly centered with 71px padding
          ========================================================================= */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-[71px] relative z-20">
         {/* Figma Decorative Background: Exact Grid Pattern Asset from Figma */}
         <div className="absolute left-[180px] sm:left-[220px] lg:left-[260px] top-[140px] sm:top-[160px] w-[267px] h-[194px] pointer-events-none -z-10 hidden sm:block">
           <Image
@@ -161,18 +162,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               lines={[
                 { text: headlineTeal, color: '#02B28B' },
                 { text: headlineDark, color: '#18181B' },
-                { text: headlineItalic, color: '#52525B', hasPrefixLine: true },
+                { text: headlineItalic, color: '#85898F', hasPrefixLine: true },
               ]}
               actions={
                 <Link
                   href={resolvedCtaUrl}
                   target={isExternalCta ? '_blank' : undefined}
                   rel={isExternalCta ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-[#EBF5F2] hover:bg-[#E0EFEA] text-[#124B41] font-medium text-[14px] sm:text-[15px] transition-all duration-200 active:scale-95 group shadow-2xs"
+                  className="inline-flex items-center justify-between h-[50px] pl-6 pr-0 rounded-full bg-[#EBF7F5] hover:bg-[#E0F3F0] text-[#05937A] font-medium text-[15px] leading-none transition-all duration-200 active:scale-95 group overflow-hidden shadow-2xs gap-4"
                 >
-                  <span>{resolvedCtaText}</span>
-                  <span className="w-8 h-8 rounded-full bg-[#02B28B] group-hover:bg-[#009B77] text-white flex items-center justify-center transition-transform group-hover:scale-105 shadow-2xs">
-                    <ArrowUpRight className="w-4 h-4" />
+                  <span className="font-medium text-[#05937A] tracking-tight">{resolvedCtaText}</span>
+                  <span className="w-[50px] h-[50px] rounded-full bg-[#05937A] group-hover:bg-[#047D68] text-white flex items-center justify-center transition-all duration-200 group-hover:scale-102 shrink-0">
+                    <ArrowUpRight className="w-5 h-5 text-white" strokeWidth={2.4} />
                   </span>
                 </Link>
               }
@@ -180,7 +181,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* Center Column: 3D POS Tablet Mockup */}
-          <div className="lg:col-span-5 flex items-start justify-center relative z-10 pt-0 -mt-2 sm:-mt-4 lg:-mt-7">
+          <div className="lg:col-span-5 flex items-start justify-center relative z-10 pt-0 mt-0">
             {/* Ambient background glow behind tablet */}
             <div className="absolute w-[360px] h-[360px] bg-[#2DD4BF]/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
@@ -230,55 +231,55 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {description}
             </p>
 
-            {/* Social Proof (Avatar Stack + 2.3M+ Stat) */}
-            <div
-              className="flex flex-col items-start"
-              style={{
-                marginTop: '44px',
-                marginLeft: '14px',
-              }}
-            >
-              {/* Top Row: Overlapping Avatars + 2.3M+ Counter */}
-              <div className="flex items-center gap-2.5">
-                <div className="relative w-[72px] h-[32px] shrink-0">
-                  <Image
-                    src={resolvedAvatarImg}
-                    alt="Trusted users"
-                    fill
-                    className="object-contain object-left"
-                  />
-                </div>
-                <span
-                  className="text-[#1E1E1E]"
-                  style={{
-                    fontFamily: "'Roboto', var(--font-roboto), sans-serif",
-                    fontWeight: 500,
-                    fontStyle: 'normal',
-                    fontSize: '24px',
-                    lineHeight: '100%',
-                    letterSpacing: '-0.02em',
-                  }}
-                >
-                  {userCount}
-                </span>
-              </div>
-
-              {/* Bottom Row: Subtext directly underneath */}
-              <p
-                className="text-[#64748B] mt-2 text-left m-0 whitespace-pre-line"
+              {/* Social Proof (Avatar Stack + 2.3M+ Stat) */}
+              <div
+                className="flex flex-col items-start"
                 style={{
-                  fontFamily: "'Roboto', var(--font-roboto), sans-serif",
-                  fontWeight: 400,
-                  fontStyle: 'normal',
-                  fontSize: '12px',
-                  lineHeight: '130%',
-                  letterSpacing: '0%',
-                  marginLeft: '4px',
+                  marginTop: '44px',
+                  marginLeft: '14px',
                 }}
               >
-                {userSubtext}
-              </p>
-            </div>
+                {/* Top Row: Overlapping Avatars + 2.3M+ Counter */}
+                <div className="flex items-center gap-2.5">
+                  <div className="relative w-[72px] h-[32px] shrink-0">
+                    <Image
+                      src={resolvedAvatarImg}
+                      alt="Trusted users"
+                      fill
+                      className="object-contain object-left"
+                    />
+                  </div>
+                  <span
+                    className="text-[#1E1E1E]"
+                    style={{
+                      fontFamily: "'Roboto', var(--font-roboto), sans-serif",
+                      fontWeight: 500,
+                      fontStyle: 'normal',
+                      fontSize: '24px',
+                      lineHeight: '100%',
+                      letterSpacing: '-0.02em',
+                    }}
+                  >
+                    {userCount}
+                  </span>
+                </div>
+
+                {/* Bottom Row: Subtext directly underneath */}
+                <p
+                  className="text-[#64748B] mt-2 text-left m-0 whitespace-pre-line"
+                  style={{
+                    fontFamily: "'Roboto', var(--font-roboto), sans-serif",
+                    fontWeight: 400,
+                    fontStyle: 'normal',
+                    fontSize: '12px',
+                    lineHeight: '130%',
+                    letterSpacing: '0%',
+                    marginLeft: '4px',
+                  }}
+                >
+                  {userSubtext}
+                </p>
+              </div>
           </div>
 
         </div>
@@ -288,8 +289,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
          2. TEAL CURVED HERO BANNER WITH TWO INFINITE MOVING MARQUEES
          Starts comfortably below the left/right content.
          Center tablet stand overlaps right over the top edge and marquee.
+         Exact Figma Frame: 1440px max-width, strictly centered with 71px padding
          ========================================================================= */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-[71px] relative z-10">
         <div className="relative rounded-[32px] sm:rounded-[40px] lg:rounded-[48px] overflow-hidden shadow-2xl pt-2 sm:pt-3 pb-6 sm:pb-8 bg-[#09483E]">
           
           {/* Authentic Silk Wavy Teal Texture from Figma */}

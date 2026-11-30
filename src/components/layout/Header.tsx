@@ -69,44 +69,42 @@ export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
 
   return (
     <header className="w-full bg-white transition-all">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-[71px] pt-6 lg:pt-[40px] pb-4 flex items-center justify-between">
-        {/* Left Section: Logo + Nav Capsule with exact 301px gap */}
-        <div className="flex items-center">
-          {/* 1. Brand Logo (width: 141px, height: 27.12px) */}
-          <div className="flex items-center shrink-0">
-            <DaryaLogo logoMedia={resolvedLogo} />
-          </div>
-
-          {/* 2. Floating Nav Capsule (Figma Frame 210: 723px x 46px, exactly 301px from logo) */}
-          <nav
-            aria-label="Main Navigation"
-            className="hidden xl:flex items-center justify-between w-[723px] h-[46px] bg-[#F9F9F9] rounded-[50px] px-[7px] ml-[301px]"
-          >
-            {navItems.map((item, index) => {
-              const active = isItemActive(item.url)
-              return (
-                <Link
-                  key={`nav-item-${index}`}
-                  href={item.url}
-                  target={item.openInNewTab ? '_blank' : undefined}
-                  rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                  className={`inline-flex items-center gap-[6px] rounded-[29px] text-[14px] leading-[21px] font-sans transition-all whitespace-nowrap ${
-                    active
-                      ? 'bg-[rgba(2,178,139,0.08)] text-[#05937A] font-semibold px-[18px] py-[6.5px]'
-                      : 'text-[#252525] font-normal px-[14px] py-[6.5px] hover:text-[#05937A] hover:bg-black/2'
-                  }`}
-                >
-                  {/* Figma Ellipse 46: 6px x 6px #02B28B */}
-                  <span
-                    className="w-[6px] h-[6px] rounded-full shrink-0 bg-[#02B28B]"
-                    aria-hidden="true"
-                  />
-                  <span>{item.label}</span>
-                </Link>
-              )
-            })}
-          </nav>
+      {/* Full-width header: pt-40px matching Figma, pb-0 so combined gap to hero is exactly 57px */}
+      <div className="w-full px-6 lg:px-[71px] pt-6 lg:pt-[40px] pb-0 flex items-center justify-between">
+        {/* 1. Brand Logo (width: 141px, height: 27.12px) */}
+        <div className="flex items-center shrink-0">
+          <DaryaLogo logoMedia={resolvedLogo} />
         </div>
+
+        {/* 2. Floating Nav Capsule (Figma Frame 210: 723px x 46px, centered) */}
+        <nav
+          aria-label="Main Navigation"
+          className="hidden xl:flex items-center justify-between w-[723px] h-[46px] bg-[#F9F9F9] rounded-[50px] px-[7px] mx-auto"
+        >
+          {navItems.map((item, index) => {
+            const active = isItemActive(item.url)
+            return (
+              <Link
+                key={`nav-item-${index}`}
+                href={item.url}
+                target={item.openInNewTab ? '_blank' : undefined}
+                rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
+                className={`inline-flex items-center gap-[6px] rounded-[29px] text-[14px] leading-[21px] font-sans transition-all whitespace-nowrap ${
+                  active
+                    ? 'bg-[rgba(2,178,139,0.08)] text-[#05937A] font-semibold px-[18px] py-[6.5px]'
+                    : 'text-[#252525] font-normal px-[14px] py-[6.5px] hover:text-[#05937A] hover:bg-black/2'
+                }`}
+              >
+                {/* Figma Ellipse 46: 6px x 6px #02B28B */}
+                <span
+                  className="w-[6px] h-[6px] rounded-full shrink-0 bg-[#02B28B]"
+                  aria-hidden="true"
+                />
+                <span>{item.label}</span>
+              </Link>
+            )
+          })}
+        </nav>
 
         {/* 3. Right: Contact Button (Figma Frame 3: 133px x 46px, #124B41, rounded 62px) */}
         <div className="hidden xl:flex items-center shrink-0">

@@ -88,7 +88,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
                     : 'text-[#18181B]'
                   : isDark
                   ? 'text-slate-300'
-                  : 'text-[#52525B]'
+                  : 'text-[#85898F]'
               }`}
               style={{
                 fontFamily: "'Ubuntu', var(--font-ubuntu), sans-serif",

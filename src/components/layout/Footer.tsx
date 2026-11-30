@@ -187,8 +187,8 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
 
   return (
     <footer className="w-full bg-white pt-6 pb-12 font-sans">
-      {/* Outer Centered Frame matching Figma 1352px */}
-      <div className="max-w-[1352px] mx-auto px-4 sm:px-6 lg:px-0">
+      {/* Outer Centered Frame matching Figma 1440px with 71px padding */}
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-[71px]">
         {/* Main Cream Card (Figma Subtract: #FEF9F0, rounded-30px/37px, shadow) */}
         <div className="relative bg-[#FEF9F0] rounded-[24px] sm:rounded-[30px] lg:rounded-[37px] shadow-[0px_0px_15.2px_rgba(0,0,0,0.10)] overflow-hidden flex flex-col lg:h-[698px]">
           
