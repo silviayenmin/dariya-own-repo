@@ -6,6 +6,7 @@ import { createdByField, createdByCardField } from '../fields/createdBy'
 import { colorField } from '../fields/colorField'
 import { HeroBlock } from '../blocks/HeroBlock'
 import { ComparisonBlock } from '../blocks/ComparisonBlock'
+import { WhyMarginsVanishBlock } from '../blocks/WhyMarginsVanishBlock'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -155,7 +156,7 @@ export const Pages: CollectionConfig = {
               name: 'layout',
               type: 'blocks',
               label: 'Page Layout Sections (Blocks)',
-              blocks: [HeroBlock, ComparisonBlock],
+              blocks: [HeroBlock, ComparisonBlock, WhyMarginsVanishBlock],
               admin: {
                 initCollapsed: false,
                 description: 'Build your page visually by adding sections (e.g. Hero Section).',

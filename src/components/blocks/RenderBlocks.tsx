@@ -1,6 +1,7 @@
 import React from 'react'
 import { HeroSection } from '@/components/sections/HeroSection'
 import { ComparisonSection } from '@/components/sections/ComparisonSection'
+import { WhyMarginsVanishSection } from '@/components/sections/WhyMarginsVanishSection'
 
 export interface RenderBlocksProps {
   layout?: any[]
@@ -26,6 +27,8 @@ export const RenderBlocks: React.FC<RenderBlocksProps> = ({ layout }) => {
             return <HeroSection key={block.id || index} {...block} />
           case 'comparison':
             return <ComparisonSection key={block.id || index} {...block} />
+          case 'why-margins-vanish':
+            return <WhyMarginsVanishSection key={block.id || index} {...block} />
           default:
             return (
               <div

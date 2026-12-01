@@ -59,32 +59,61 @@ export async function seedHomePage() {
     ],
   }
 
+  const whyMarginsVanishBlockData = {
+    blockType: 'why-margins-vanish' as const,
+    badgeText: 'Why margins vanish',
+    headlineMain: "You're not short on software. You're short on",
+    headlineHighlight: 'one trustworthy',
+    headlineEnd: 'number.',
+    narrativeText:
+      'A single outlet already runs a POS, a Swiggy dashboard, a Zomato dashboard, WhatsApp groups, and a once-a-month accountant. None of them agree and none of them answer the three questions an owner asks every day.',
+    card1Number: '01',
+    card1Title: 'Am I making money?',
+    card1Subtitle:
+      'Food cost drifts to 35%, labour creeps past plan and the coarse monthly number never shows you which.',
+    card1ChartLabel:
+      'Recoverable leakage per outlet, per month, for a restaurant doing meaningful volume.',
+    card2Number: '02',
+    card2Title: 'Where am I losing it?',
+    card2Subtitle:
+      'Portion creep, wastage, stale recipe costs and aggregator commission all leak quietly, invisible in a statutory P&L.',
+    card2PillTitle: 'Portion + Waste',
+    card2PillSubtitle: 'Recipe costs & aggregator commissions',
+    card3Number: '03',
+    card3Title: 'What do I do about it?',
+    card3Subtitle:
+      "You can't act on a number you can't see until the accountant delivers it. DaryaOS puts it in your hands, on demand.",
+    card3StatValue: '18% GST',
+    card3StatLabel:
+      'On commission with no input credit on the 5% scheme, plus 194-O TDS unclaimed and 9(5) sales taxed twice.',
+  }
+
   if (existingHomePages.totalDocs > 0) {
     const homeDoc = existingHomePages.docs[0]
     console.log(`ℹ️ Existing "Home" page found (ID: ${homeDoc.id}).`)
 
-    console.log('Updating Home page layout with Hero + Comparison Section blocks...')
+    console.log('Updating Home page layout with Hero + Comparison + Why Margins Vanish Section blocks...')
     await payload.update({
       collection: 'pages',
       id: homeDoc.id,
       data: {
-        layout: [heroBlockData, comparisonBlockData],
+        layout: [heroBlockData, comparisonBlockData, whyMarginsVanishBlockData],
         _status: 'published',
       },
     })
-    console.log('✅ Home page updated with Hero & Comparison blocks!')
+    console.log('✅ Home page updated with Hero, Comparison & Why Margins Vanish blocks!')
   } else {
-    console.log('Creating new "Home" page with Hero + Comparison Section blocks...')
+    console.log('Creating new "Home" page with Hero + Comparison + Why Margins Vanish Section blocks...')
     await payload.create({
       collection: 'pages',
       data: {
         title: 'Home',
         slug: 'home',
         _status: 'published',
-        layout: [heroBlockData, comparisonBlockData],
+        layout: [heroBlockData, comparisonBlockData, whyMarginsVanishBlockData],
       },
     })
-    console.log('✅ "Home" page created successfully with Hero & Comparison blocks!')
+    console.log('✅ "Home" page created successfully with Hero, Comparison & Why Margins Vanish blocks!')
   }
 }
 

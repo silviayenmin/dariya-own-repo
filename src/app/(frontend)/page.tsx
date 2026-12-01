@@ -4,6 +4,7 @@ import config from '@/payload.config'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { HeroSection } from '@/components/sections/HeroSection'
 import { ComparisonSection } from '@/components/sections/ComparisonSection'
+import { WhyMarginsVanishSection } from '@/components/sections/WhyMarginsVanishSection'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,11 +33,12 @@ export default async function HomePage() {
     return <RenderBlocks layout={homePageDoc.layout} />
   }
 
-  // Render both Hero and Comparison sections as the fallback landing layout
+  // Render Hero, Comparison and Why Margins Vanish sections as the fallback landing layout
   return (
     <main className="w-full min-h-screen bg-white">
       <HeroSection />
       <ComparisonSection />
+      <WhyMarginsVanishSection />
     </main>
   )
 }

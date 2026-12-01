@@ -55,7 +55,7 @@ export const ComparisonSection: React.FC<ComparisonSectionProps> = ({
     Array.isArray(newWayItems) && newWayItems.length > 0 ? newWayItems : DEFAULT_NEW_WAY_ITEMS
 
   return (
-    <section className="w-full bg-white font-sans py-16 sm:py-20 lg:py-24">
+    <section className="w-full bg-white font-sans py-12 sm:py-16 md:py-20 lg:py-24">
       {/* Centered Container matching Figma 1440px and 71px padding */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[71px]">
         
@@ -78,9 +78,9 @@ export const ComparisonSection: React.FC<ComparisonSectionProps> = ({
           data-aos="fade-up"
           data-aos-duration="850"
           data-aos-delay="150"
-          className="w-full bg-[#F8F9FA] rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-12"
+          className="w-full bg-[#F8F9FA] rounded-[20px] sm:rounded-[28px] lg:rounded-[32px] p-4 sm:p-7 md:p-8 lg:p-12 transition-shadow duration-300 hover:shadow-lg hover:shadow-black/[0.03]"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 items-stretch">
             
             {/* ---------------------------------------------------------------------
                LEFT CARD: THE OLD WAY (What your accountant gives you)
@@ -89,34 +89,44 @@ export const ComparisonSection: React.FC<ComparisonSectionProps> = ({
               data-aos="fade-up"
               data-aos-duration="750"
               data-aos-delay="250"
-              className="flex flex-col justify-start p-2 sm:p-4 lg:p-6"
+              className="flex flex-col justify-start p-3 sm:p-5 lg:p-6 rounded-[20px] transition-all duration-300 hover:bg-white/50"
             >
               {/* Category Subtitle */}
-              <span className="text-[11px] sm:text-[12px] font-semibold tracking-[0.12em] text-[#4A4A4A] uppercase mb-3">
+              <span className="text-[11px] sm:text-[12px] font-semibold tracking-[0.12em] text-[#4A4A4A] uppercase mb-2.5 sm:mb-3">
                 {oldWaySubtitle}
               </span>
 
-              {/* Card Title: Exact Figma specs (Poppins 500 Medium 32px) */}
+              {/* Card Title: Exact Figma specs (Poppins 500 Medium 32px on desktop, clamped on mobile) */}
               <h3
-                className="text-[#18181B] tracking-tight mb-8 sm:mb-10"
+                className="text-[#18181B] tracking-tight mb-6 sm:mb-8 lg:mb-10 text-[22px] sm:text-[26px] lg:text-[32px]"
                 style={{
                   fontFamily: "'Poppins', var(--font-poppins), sans-serif",
                   fontWeight: 500,
-                  fontSize: '32px',
                   lineHeight: '130%',
                 }}
               >
                 {oldWayTitle}
               </h3>
 
-              {/* List of Pain Points / Limitations with subtle gray checkmarks */}
-              <ul className="space-y-4 sm:space-y-5 lg:space-y-6 m-0 p-0 list-none">
+              {/* List of Pain Points / Limitations with subtle gray checkmarks & interactive hover */}
+              <ul className="space-y-2 sm:space-y-2.5 lg:space-y-3 m-0 p-0 list-none">
                 {resolvedOldItems.map((item, index) => (
-                  <li key={`old-item-${index}`} className="flex items-start gap-3.5 sm:gap-4">
-                    <span className="shrink-0 mt-0.5 text-[#9CA3AF]">
-                      <Check className="w-5 h-5" strokeWidth={1.8} />
+                  <li
+                    key={`old-item-${index}`}
+                    className="group flex items-start gap-3 sm:gap-3.5 lg:gap-4 p-2.5 -mx-2.5 rounded-xl transition-all duration-200 hover:bg-white/80 hover:translate-x-1 cursor-default"
+                  >
+                    <span className="shrink-0 mt-0.5 text-[#9CA3AF] transition-transform duration-200 group-hover:scale-110 group-hover:text-[#6B7280]">
+                      <Check className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.8} />
                     </span>
-                    <span className="text-[#52525B] text-[14px] sm:text-[15px] leading-[150%] font-normal">
+                    <span
+                      className="text-[#52525B] leading-[150%] transition-colors duration-200 group-hover:text-[#18181B]"
+                      style={{
+                        fontFamily: "'Poppins', var(--font-poppins), sans-serif",
+                        fontWeight: 400,
+                        fontStyle: 'normal',
+                        fontSize: '14px',
+                      }}
+                    >
                       {item.text}
                     </span>
                   </li>
@@ -126,40 +136,50 @@ export const ComparisonSection: React.FC<ComparisonSectionProps> = ({
 
             {/* ---------------------------------------------------------------------
                RIGHT CARD: THE DARYAOS WAY (What DaryaOS gives you)
-               Figma Pastel Mint Green Container with Vibrant Teal Highlights
+               Figma Pastel Mint Green Container with Vibrant Teal Highlights & Hover Elevation
                --------------------------------------------------------------------- */}
             <div
               data-aos="fade-up"
               data-aos-duration="750"
               data-aos-delay="350"
-              className="bg-[#DFF3EB] rounded-[20px] sm:rounded-[24px] p-6 sm:p-8 lg:p-10 flex flex-col justify-start"
+              className="bg-[#DFF3EB] rounded-[18px] sm:rounded-[22px] lg:rounded-[24px] p-5 sm:p-7 md:p-8 lg:p-10 flex flex-col justify-start transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(2,178,139,0.18)] hover:bg-[#D9EFE6] border border-transparent hover:border-[#02B28B]/25"
             >
               {/* Category Subtitle */}
-              <span className="text-[11px] sm:text-[12px] font-semibold tracking-[0.12em] text-[#4A4A4A] uppercase mb-3">
+              <span className="text-[11px] sm:text-[12px] font-semibold tracking-[0.12em] text-[#4A4A4A] uppercase mb-2.5 sm:mb-3">
                 {newWaySubtitle}
               </span>
 
-              {/* Card Title: Exact Figma specs (Poppins 500 Medium 32px) */}
+              {/* Card Title: Exact Figma specs (Poppins 500 Medium 32px on desktop, clamped on mobile) */}
               <h3
-                className="text-[#18181B] tracking-tight mb-8 sm:mb-10"
+                className="text-[#18181B] tracking-tight mb-6 sm:mb-8 lg:mb-10 text-[22px] sm:text-[26px] lg:text-[32px]"
                 style={{
                   fontFamily: "'Poppins', var(--font-poppins), sans-serif",
                   fontWeight: 500,
-                  fontSize: '32px',
                   lineHeight: '130%',
                 }}
               >
                 {newWayTitle}
               </h3>
 
-              {/* List of DaryaOS Benefits with vibrant green checkmarks */}
-              <ul className="space-y-4 sm:space-y-5 lg:space-y-6 m-0 p-0 list-none">
+              {/* List of DaryaOS Benefits with vibrant green checkmarks & interactive hover */}
+              <ul className="space-y-2 sm:space-y-2.5 lg:space-y-3 m-0 p-0 list-none">
                 {resolvedNewItems.map((item, index) => (
-                  <li key={`new-item-${index}`} className="flex items-start gap-3.5 sm:gap-4">
-                    <span className="shrink-0 mt-0.5 text-[#02B28B]">
-                      <Check className="w-5 h-5" strokeWidth={2.4} />
+                  <li
+                    key={`new-item-${index}`}
+                    className="group flex items-start gap-3 sm:gap-3.5 lg:gap-4 p-2.5 -mx-2.5 rounded-xl transition-all duration-200 hover:bg-white/70 hover:translate-x-1.5 cursor-default"
+                  >
+                    <span className="shrink-0 mt-0.5 text-[#02B28B] transition-transform duration-200 group-hover:scale-125">
+                      <Check className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2.4} />
                     </span>
-                    <span className="text-[#18181B] text-[14px] sm:text-[15px] leading-[150%] font-normal">
+                    <span
+                      className="text-[#18181B] leading-[150%] transition-colors duration-200 group-hover:text-[#044A3D]"
+                      style={{
+                        fontFamily: "'Poppins', var(--font-poppins), sans-serif",
+                        fontWeight: 400,
+                        fontStyle: 'normal',
+                        fontSize: '14px',
+                      }}
+                    >
                       {item.text}
                     </span>
                   </li>

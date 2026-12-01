@@ -201,11 +201,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   href={resolvedCtaUrl}
                   target={isExternalCta ? '_blank' : undefined}
                   rel={isExternalCta ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center justify-between h-[50px] pl-6 pr-0 rounded-full bg-[#EBF7F5] hover:bg-[#E0F3F0] text-[#05937A] font-medium text-[15px] leading-none transition-all duration-200 active:scale-95 group overflow-hidden shadow-2xs gap-4"
+                  className="inline-flex items-center justify-between h-[50px] pl-6 pr-0 rounded-full bg-[#EBF7F5] hover:bg-[#E0F3F0] text-[#05937A] font-medium text-[15px] leading-none transition-all duration-300 active:scale-95 group overflow-hidden shadow-2xs hover:shadow-md hover:shadow-[#02B28B]/20 gap-4"
                 >
-                  <span className="font-medium text-[#05937A] tracking-tight">{resolvedCtaText}</span>
-                  <span className="w-[50px] h-[50px] rounded-full bg-[#05937A] group-hover:bg-[#047D68] text-white flex items-center justify-center transition-all duration-200 group-hover:scale-102 shrink-0">
-                    <ArrowUpRight className="w-5 h-5 text-white" strokeWidth={2.4} />
+                  <span className="font-medium text-[#05937A] tracking-tight group-hover:text-[#047D68] transition-colors">{resolvedCtaText}</span>
+                  <span className="w-[50px] h-[50px] rounded-full bg-[#05937A] group-hover:bg-[#047D68] text-white flex items-center justify-center transition-all duration-300 group-hover:scale-105 shrink-0">
+                    <ArrowUpRight className="w-5 h-5 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2.4} />
                   </span>
                 </Link>
               }
@@ -233,11 +233,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {description}
             </p>
 
-            {/* Social Proof (Avatar Stack + 2.3M+ Stat) */}
-            <div className="flex flex-col items-start mt-4 sm:mt-6 lg:mt-[40px] xl:mt-[46px] ml-0">
+            {/* Social Proof (Avatar Stack + 2.3M+ Stat) with Interactive Hover */}
+            <div className="group flex flex-col items-start mt-4 sm:mt-6 lg:mt-[40px] xl:mt-[46px] ml-0 cursor-default">
               {/* Top Row: Overlapping Avatars + 2.3M+ Counter */}
               <div className="flex items-center gap-2.5">
-                <div className="relative w-[72px] h-[32px] shrink-0">
+                <div className="relative w-[72px] h-[32px] shrink-0 transition-transform duration-200 group-hover:scale-105">
                   <Image
                     src={resolvedAvatarImg}
                     alt="Trusted users"
@@ -246,7 +246,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   />
                 </div>
                 <span
-                  className="text-[#1E1E1E]"
+                  className="text-[#1E1E1E] transition-colors duration-200 group-hover:text-[#02B28B]"
                   style={{
                     fontFamily: "'Roboto', var(--font-roboto), sans-serif",
                     fontWeight: 500,
@@ -287,7 +287,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Ambient background glow behind tablet */}
             <div className="absolute w-[260px] sm:w-[320px] lg:w-[360px] h-[260px] sm:h-[320px] lg:h-[360px] bg-[#2DD4BF]/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
-            <div className="relative w-[280px] min-[380px]:w-[320px] sm:w-[420px] lg:w-[490px] xl:w-[530px] h-[240px] min-[380px]:h-[280px] sm:h-[370px] lg:h-[430px] xl:h-[465px] -mb-2 sm:-mb-4 lg:mb-0 xl:mb-0 transition-transform duration-300 hover:scale-[1.01] drop-shadow-xl">
+            <div className="relative w-[280px] min-[380px]:w-[320px] sm:w-[420px] lg:w-[490px] xl:w-[530px] h-[240px] min-[380px]:h-[280px] sm:h-[370px] lg:h-[430px] xl:h-[465px] -mb-2 sm:-mb-4 lg:mb-0 xl:mb-0 transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 drop-shadow-xl hover:drop-shadow-2xl cursor-pointer">
               {/* Figma Teal Crosshair Asset */}
               <div
                 data-aos="zoom-in"
@@ -330,7 +330,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         data-aos-delay="200"
         className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[71px] relative z-10 -mt-4 sm:-mt-6 lg:-mt-[95px] xl:-mt-[105px]"
       >
-        <div className="relative rounded-[24px] sm:rounded-[36px] lg:rounded-[48px] overflow-hidden shadow-2xl pt-2 sm:pt-3 pb-6 sm:pb-8 bg-[#09483E]">
+        <div className="relative rounded-[24px] sm:rounded-[36px] lg:rounded-[48px] overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-[0_25px_50px_-12px_rgba(9,72,62,0.35)] pt-2 sm:pt-3 pb-6 sm:pb-8 bg-[#09483E]">
           
           {/* Authentic Silk Wavy Teal Texture from Figma */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -477,7 +477,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   {renderedPartnerLogos.map((logo, idx) => (
                     <div
                       key={`logo-1-${idx}`}
-                      className="flex items-center justify-center shrink-0 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.35)] hover:scale-110 transition-transform duration-200 cursor-pointer"
+                      className="flex items-center justify-center shrink-0 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.35)] hover:scale-125 hover:drop-shadow-[0_0_16px_rgba(255,255,255,0.7)] transition-all duration-300 cursor-pointer"
                     >
                       {logo.element}
                     </div>
@@ -489,7 +489,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   {renderedPartnerLogos.map((logo, idx) => (
                     <div
                       key={`logo-2-${idx}`}
-                      className="flex items-center justify-center shrink-0 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.35)] hover:scale-110 transition-transform duration-200 cursor-pointer"
+                      className="flex items-center justify-center shrink-0 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.35)] hover:scale-125 hover:drop-shadow-[0_0_16px_rgba(255,255,255,0.7)] transition-all duration-300 cursor-pointer"
                     >
                       {logo.element}
                     </div>

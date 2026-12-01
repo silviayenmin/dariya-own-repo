@@ -193,7 +193,7 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
         <div
           data-aos="fade-up"
           data-aos-duration="850"
-          className="relative bg-[#FEF9F0] rounded-[24px] sm:rounded-[30px] lg:rounded-[37px] shadow-[0px_0px_15.2px_rgba(0,0,0,0.10)] overflow-hidden flex flex-col lg:h-[698px]"
+          className="relative bg-[#FEF9F0] rounded-[24px] sm:rounded-[30px] lg:rounded-[37px] shadow-[0px_0px_15.2px_rgba(0,0,0,0.10)] hover:shadow-[0px_10px_35px_rgba(0,0,0,0.12)] transition-shadow duration-500 overflow-hidden flex flex-col lg:h-[698px]"
         >
           
           {/* Desktop-Only Top-Right Subtracted Notch (Figma Rectangle 108: 87px x 275px cutout) */}
@@ -210,7 +210,7 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="w-[46px] h-[46px] bg-[#124B41] hover:bg-[#0D3831] text-white rounded-[63px] flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-xs"
+              className="w-[46px] h-[46px] bg-[#124B41] hover:bg-[#02B28B] text-white rounded-[63px] flex items-center justify-center transition-all duration-200 hover:scale-110 hover:-translate-y-1 active:scale-95 shadow-xs hover:shadow-md hover:shadow-[#02B28B]/30"
             >
               <InstagramIcon className="w-5 h-5 text-white" />
             </a>
@@ -221,7 +221,7 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="YouTube"
-              className="w-[46px] h-[46px] bg-[#124B41] hover:bg-[#0D3831] text-white rounded-[63px] flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-xs"
+              className="w-[46px] h-[46px] bg-[#124B41] hover:bg-[#02B28B] text-white rounded-[63px] flex items-center justify-center transition-all duration-200 hover:scale-110 hover:-translate-y-1 active:scale-95 shadow-xs hover:shadow-md hover:shadow-[#02B28B]/30"
             >
               <YoutubeIcon className="w-5 h-5 text-white" />
             </a>
@@ -232,7 +232,7 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="w-[46px] h-[46px] bg-[#124B41] hover:bg-[#0D3831] text-white rounded-[63px] flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-xs"
+              className="w-[46px] h-[46px] bg-[#124B41] hover:bg-[#02B28B] text-white rounded-[63px] flex items-center justify-center transition-all duration-200 hover:scale-110 hover:-translate-y-1 active:scale-95 shadow-xs hover:shadow-md hover:shadow-[#02B28B]/30"
             >
               <FacebookIcon className="w-5 h-5 text-white" />
             </a>
@@ -243,7 +243,7 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="w-[46px] h-[46px] bg-[#124B41] hover:bg-[#0D3831] text-white rounded-[63px] flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-xs"
+              className="w-[46px] h-[46px] bg-[#124B41] hover:bg-[#02B28B] text-white rounded-[63px] flex items-center justify-center transition-all duration-200 hover:scale-110 hover:-translate-y-1 active:scale-95 shadow-xs hover:shadow-md hover:shadow-[#02B28B]/30"
             >
               <WhatsAppIcon className="w-5 h-5 text-white" />
             </a>
@@ -268,10 +268,10 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
 
             {/* Right Frame 187: Newsletter Input, Privacy Consent & Mobile Socials */}
             <div className="w-full lg:w-[499px] flex flex-col gap-[16px]">
-              {/* Frame 184: White Pill Input Bar */}
+              {/* Frame 184: White Pill Input Bar with Interactive States */}
               <form
                 onSubmit={handleSubscribe}
-                className="w-full lg:w-[499px] min-h-[56px] sm:min-h-[61px] bg-white rounded-[49px] pl-5 sm:pl-[30px] pr-2.5 sm:pr-[16px] py-2 sm:py-[12px] flex items-center justify-between gap-2 sm:gap-3 shadow-[0px_2px_8px_rgba(0,0,0,0.04)] border border-[#F0EBE0]"
+                className="w-full lg:w-[499px] min-h-[56px] sm:min-h-[61px] bg-white rounded-[49px] pl-5 sm:pl-[30px] pr-2.5 sm:pr-[16px] py-2 sm:py-[12px] flex items-center justify-between gap-2 sm:gap-3 shadow-[0px_2px_8px_rgba(0,0,0,0.04)] border border-[#F0EBE0] transition-all duration-300 hover:border-[#124B41]/30 focus-within:border-[#124B41] focus-within:shadow-[0px_4px_16px_rgba(18,75,65,0.08)]"
               >
                 <input
                   type="email"
@@ -283,7 +283,7 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
                 />
                 <button
                   type="submit"
-                  className="px-4 sm:px-5 h-[37px] rounded-[29px] bg-[#124B41] hover:bg-[#0D3831] text-white text-[14px] sm:text-[16px] font-normal leading-[23px] flex items-center justify-center shrink-0 transition-all active:scale-95 shadow-2xs whitespace-nowrap"
+                  className="px-4 sm:px-5 h-[37px] rounded-[29px] bg-[#124B41] hover:bg-[#02B28B] text-white text-[14px] sm:text-[16px] font-normal leading-[23px] flex items-center justify-center shrink-0 transition-all duration-200 active:scale-95 hover:scale-105 shadow-2xs hover:shadow-md hover:shadow-[#02B28B]/20 whitespace-nowrap cursor-pointer"
                 >
                   {subscribed ? 'Joined!' : newsletterButtonText}
                 </button>
@@ -378,9 +378,9 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
                           href={item.url}
                           target={item.openInNewTab ? '_blank' : undefined}
                           rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                          className="inline-flex items-center gap-2 text-[15px] sm:text-[16px] leading-[23px] text-[#4A4A4A] hover:text-[#124B41] transition-colors font-sans"
+                          className="group inline-flex items-center gap-2 text-[15px] sm:text-[16px] leading-[23px] text-[#4A4A4A] hover:text-[#02B28B] transition-all duration-200 hover:translate-x-1.5 font-sans"
                         >
-                          <span className="text-[#4A4A4A] text-sm">•</span>
+                          <span className="text-[#4A4A4A] group-hover:text-[#02B28B] transition-colors text-sm">•</span>
                           <span>{item.label}</span>
                         </Link>
                       </li>
@@ -398,13 +398,13 @@ export const Footer: React.FC<FooterProps> = ({ footerData }) => {
               <div className="flex flex-col gap-[12px] text-[15px] sm:text-[16px] leading-[23px] text-[#4A4A4A] font-sans">
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="hover:text-[#124B41] transition-colors break-words"
+                  className="hover:text-[#02B28B] hover:translate-x-1 transition-all duration-200 break-words inline-block"
                 >
                   Email: {contactEmail}
                 </a>
                 <a
                   href={`mailto:${salesEmail}`}
-                  className="hover:text-[#124B41] transition-colors break-words"
+                  className="hover:text-[#02B28B] hover:translate-x-1 transition-all duration-200 break-words inline-block"
                 >
                   Sales: {salesEmail}
                 </a>

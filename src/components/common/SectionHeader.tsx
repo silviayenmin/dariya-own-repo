@@ -232,7 +232,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       {/* Eyebrow Pill Badge */}
       {badge && (
         <div
-          className={`inline-flex items-center px-4 py-1.5 rounded-full bg-[#EBF7F5] border border-[#02B28B]/10 mb-4 sm:mb-6 ${badgeClassName}`}
+          className={`inline-flex items-center px-4 py-1.5 rounded-full bg-[#EBF7F5] border border-[#02B28B]/10 mb-4 sm:mb-6 transition-all duration-200 hover:scale-105 hover:bg-[#E0F3F0] hover:border-[#02B28B]/30 cursor-default select-none shadow-2xs ${badgeClassName}`}
         >
           <span className="text-[#02B28B] text-[13px] sm:text-[14px] font-medium tracking-tight">
             {badge}

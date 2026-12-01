@@ -70,14 +70,14 @@ export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
 
   return (
     <header className="w-full bg-white transition-all">
-      {/* Full-width header: pt-40px matching Figma, pb-0 so combined gap to hero is exactly 57px */}
+      {/* Centered header: max-w-[1440px] mx-auto matching exact Figma 1440px canvas and 71px grid padding */}
       <div
         data-aos="fade-down"
         data-aos-duration="700"
-        className="w-full px-6 lg:px-[71px] pt-6 lg:pt-[40px] pb-0 flex items-center justify-between"
+        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[71px] pt-6 lg:pt-[40px] pb-0 flex items-center justify-between"
       >
         {/* 1. Brand Logo (width: 141px, height: 27.12px) */}
-        <div className="flex items-center shrink-0">
+        <div className="flex items-center shrink-0 transition-transform duration-200 hover:scale-105">
           <DaryaLogo logoMedia={resolvedLogo} />
         </div>
 
@@ -86,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
           {/* Floating Nav Capsule (Frame 210: rounded 50px) */}
           <nav
             aria-label="Main Navigation"
-            className="flex items-center justify-between h-[46px] bg-[#F9F9F9] rounded-[50px] px-[8px] gap-0.5"
+            className="flex items-center justify-between h-[46px] bg-[#F9F9F9] rounded-[50px] px-[8px] gap-0.5 shadow-2xs"
           >
             {navItems.map((item, index) => {
               const active = isItemActive(item.url)
@@ -96,15 +96,15 @@ export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
                   href={item.url}
                   target={item.openInNewTab ? '_blank' : undefined}
                   rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                  className={`inline-flex items-center gap-[6px] rounded-[29px] text-[14px] leading-[21px] font-sans transition-all whitespace-nowrap ${
+                  className={`group inline-flex items-center gap-[6px] rounded-[29px] text-[14px] leading-[21px] font-sans transition-all whitespace-nowrap ${
                     active
                       ? 'bg-[rgba(2,178,139,0.08)] text-[#05937A] font-semibold px-[16px] py-[6.5px]'
-                      : 'text-[#252525] font-normal px-[12px] py-[6.5px] hover:text-[#05937A] hover:bg-black/2'
+                      : 'text-[#252525] font-normal px-[12px] py-[6.5px] hover:text-[#05937A] hover:bg-black/4'
                   }`}
                 >
                   {/* Figma Ellipse 46: 6px x 6px #02B28B */}
                   <span
-                    className="w-[6px] h-[6px] rounded-full shrink-0 bg-[#02B28B]"
+                    className="w-[6px] h-[6px] rounded-full shrink-0 bg-[#02B28B] transition-transform duration-200 group-hover:scale-125"
                     aria-hidden="true"
                   />
                   <span>{item.label}</span>
@@ -118,14 +118,14 @@ export const Header: React.FC<HeaderProps> = ({ headerData, siteSettings }) => {
             href={ctaUrl}
             target={ctaOpenInNewTab ? '_blank' : undefined}
             rel={ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
-            className="min-w-[140px] h-[46px] rounded-[62px] bg-[#124B41] hover:bg-[#0D3831] text-white flex items-center justify-center px-[22px] py-[12.5px] gap-[10px] text-[14px] font-normal leading-[21px] transition-all active:scale-98 shrink-0 shadow-xs whitespace-nowrap"
+            className="group min-w-[140px] h-[46px] rounded-[62px] bg-[#124B41] hover:bg-[#0D3831] text-white flex items-center justify-center px-[22px] py-[12.5px] gap-[10px] text-[14px] font-normal leading-[21px] transition-all duration-200 active:scale-98 hover:scale-105 hover:shadow-md hover:shadow-[#124B41]/25 shrink-0 shadow-xs whitespace-nowrap"
           >
             <span>{ctaLabel}</span>
             {/* akar-icons:arrow-up-right: 16px x 16px rotated 14deg */}
             <ArrowUpRight
               size={16}
               strokeWidth={2.2}
-              className="rotate-[14deg] shrink-0 text-white"
+              className="rotate-[14deg] shrink-0 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </Link>
         </div>

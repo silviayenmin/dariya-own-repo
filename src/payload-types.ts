@@ -221,6 +221,30 @@ export interface Page {
             blockName?: string | null;
             blockType: 'comparison';
           }
+        | {
+            badgeText?: string | null;
+            headlineMain?: string | null;
+            headlineHighlight?: string | null;
+            headlineEnd?: string | null;
+            narrativeText?: string | null;
+            card1Number?: string | null;
+            card1Title?: string | null;
+            card1Subtitle?: string | null;
+            card1ChartLabel?: string | null;
+            card2Number?: string | null;
+            card2Title?: string | null;
+            card2Subtitle?: string | null;
+            card2PillTitle?: string | null;
+            card2PillSubtitle?: string | null;
+            card3Number?: string | null;
+            card3Title?: string | null;
+            card3Subtitle?: string | null;
+            card3StatValue?: string | null;
+            card3StatLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'why-margins-vanish';
+          }
       )[]
     | null;
   summary?: string | null;
@@ -661,6 +685,31 @@ export interface PagesSelect<T extends boolean = true> {
                     text?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        'why-margins-vanish'?:
+          | T
+          | {
+              badgeText?: T;
+              headlineMain?: T;
+              headlineHighlight?: T;
+              headlineEnd?: T;
+              narrativeText?: T;
+              card1Number?: T;
+              card1Title?: T;
+              card1Subtitle?: T;
+              card1ChartLabel?: T;
+              card2Number?: T;
+              card2Title?: T;
+              card2Subtitle?: T;
+              card2PillTitle?: T;
+              card2PillSubtitle?: T;
+              card3Number?: T;
+              card3Title?: T;
+              card3Subtitle?: T;
+              card3StatValue?: T;
+              card3StatLabel?: T;
               id?: T;
               blockName?: T;
             };
